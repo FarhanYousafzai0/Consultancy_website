@@ -116,6 +116,10 @@ export function Combobox({
           sideOffset={6}
           // Keep clear of the sticky header and the mobile action/tab bars; flips up if needed.
           collisionPadding={{ top: 88, bottom: 156, left: 12, right: 12 }}
+          onInteractOutside={() => {
+            // Typed an unlisted answer and tapped away: keep it. A half-typed search is dropped.
+            if (allowCustom && trimmed && !flat.some((o) => wordFilter(o, trimmed))) onChange(trimmed);
+          }}
           onOpenAutoFocus={(e) => {
             // Focus the search box ourselves (without scrolling the page) so typing always filters.
             e.preventDefault();

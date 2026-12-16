@@ -19,6 +19,10 @@ export default function PrivacyPage() {
       <ul>
         <li>Name and email when you sign up (email code or Google).</li>
         <li>Eligibility answers, saved programs, scholarships, and alert preferences.</li>
+        <li>
+          Free evaluation answers: your name, email, WhatsApp number, city, study
+          background, and anything you write in the form.
+        </li>
         <li>Basic usage data needed to run the website (for example login session cookies).</li>
       </ul>
 
@@ -39,14 +43,15 @@ export default function PrivacyPage() {
       <h2>Where data is stored</h2>
       <p>
         Account and profile data is stored in a cloud database we use to run the
-        product. Emails (sign-in codes and deadline alerts) are sent through our
+        product. Free evaluation requests are also kept in a private Google Sheet our
+        team uses to follow up with you. Emails (sign-in codes and deadline alerts) are sent through our
         email provider.
       </p>
 
       <h2>Sharing</h2>
       <p>
         We do not sell your data. We share it only with the services needed to
-        operate the site (hosting, database, email, Google sign-in) or if the
+        operate the site (hosting, database, email, Google Sheets, Google sign-in) or if the
         law requires it.
       </p>
 

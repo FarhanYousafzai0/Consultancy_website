@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth/session";
 import { consultationSchema } from "@/lib/consultation/schema";
 import { notifyNewConsultation } from "@/lib/consultation/notify";
+import { appendToSheet } from "@/lib/consultation/sheet";
 import { createConsultation, findRecentByEmail } from "@/lib/db/consultations";
 
 export async function POST(request: Request) {
@@ -46,6 +47,13 @@ export async function POST(request: Request) {
       userId: session?.userId ?? null,
       userAgent: request.headers.get("user-agent") ?? "",
     });
+
+    // Saved already: a Google problem must not fail or slow down the request.
+    after(() =>
+      appendToSheet(record).catch((error) =>
+        console.error(`[consultation] ${record.reference} not copied to Google Sheets`, error)
+      )
+    );
 
     await notifyNewConsultation(record).catch((error) =>
       console.error("[consultation] notify failed", error)

@@ -5,7 +5,7 @@ import {
   type ConsultationDocument,
   type ConsultationStatus,
 } from "./consultation-model";
-import type { ConsultationInput } from "@/lib/consultation/schema";
+import type { ConsultationAnswers, ConsultationInput } from "@/lib/consultation/schema";
 
 export type ConsultationRecord = {
   id: string;
@@ -17,7 +17,7 @@ export type ConsultationRecord = {
   degreeLevel: string;
   intake: string;
   userId: string | null;
-  answers: ConsultationInput;
+  answers: ConsultationAnswers;
   adminNotes: string;
   createdAt: string;
   updatedAt: string;
@@ -34,7 +34,7 @@ function toRecord(doc: ConsultationDocument): ConsultationRecord {
     degreeLevel: doc.degreeLevel,
     intake: doc.intake,
     userId: doc.userId ?? null,
-    answers: doc.answers as ConsultationInput,
+    answers: doc.answers as ConsultationAnswers,
     adminNotes: doc.adminNotes ?? "",
     createdAt: new Date(doc.createdAt ?? Date.now()).toISOString(),
     updatedAt: new Date(doc.updatedAt ?? Date.now()).toISOString(),
@@ -116,6 +116,7 @@ export async function listConsultationsPage(
       { email: { $regex: search.trim(), $options: "i" } },
       { reference: { $regex: search.trim(), $options: "i" } },
       { "answers.city": { $regex: search.trim(), $options: "i" } },
+      { "answers.degreeTitle": { $regex: search.trim(), $options: "i" } },
       { "answers.university": { $regex: search.trim(), $options: "i" } },
     ] } : {}),
   };
