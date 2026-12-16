@@ -28,11 +28,22 @@ export const englishGroups: ComboGroup[] = [
   { heading: "IELTS not taken yet", options: steps(8, 5, 0.5).map((b) => `Expected IELTS ${b}`) },
   { heading: "PTE", options: ["PTE 80 or above", "PTE 70–79", "PTE 60–69", "PTE 50–59", "PTE below 50"] },
   { heading: "TOEFL", options: ["TOEFL 100 or above", "TOEFL 90–99", "TOEFL 80–89", "TOEFL 70–79", "TOEFL below 70"] },
+  {
+    heading: "Duolingo",
+    options: ["Duolingo 120 or above", "Duolingo 110–119", "Duolingo 100–109", "Duolingo 90–99", "Duolingo below 90"],
+  },
+  { heading: "Cambridge", options: ["Cambridge C2 Proficiency", "Cambridge C1 Advanced", "Cambridge B2 First"] },
 ];
 
+const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
 export const germanGroups: ComboGroup[] = [
-  { heading: "With certificate", options: ["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => `${l} with certificate`) },
-  { heading: "No certificate yet", options: ["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => `${l}, no certificate`) },
+  { heading: "No certificate yet", options: levels.map((l) => `${l}, no certificate`) },
+  { heading: "Goethe-Institut", options: levels.map((l) => `Goethe ${l}`) },
+  { heading: "telc", options: levels.map((l) => `telc ${l}`) },
+  { heading: "ÖSD", options: levels.map((l) => `ÖSD ${l}`) },
+  { heading: "TestDaF", options: ["TestDaF TDN 3", "TestDaF TDN 4", "TestDaF TDN 5"] },
+  { heading: "DSH", options: ["DSH-1", "DSH-2", "DSH-3"] },
 ];
 
 /** The next 18 months, e.g. "June 2027". */

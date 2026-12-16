@@ -1,0 +1,2226 @@
+[  122860ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/consultation:1
+[  124181ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_react-dom_0kla17-._.js:15094
+[  124445ms] Error: ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx
+
+
+    at <unknown> (Error: ./src/components/home/home-landing.tsx:5:1)
+    at Object.getCompilationErrors (file://D:\haseebconsultancyweb\node_modules\next\dist\server\dev\hot-reloader-turbopack.js:1417:59)
+    at DevBundlerService.getCompilationError (file://D:\haseebconsultancyweb\node_modules\next\dist\server\lib\dev-bundler-service.js:59:55)
+    at DevServer.getCompilationError (file://D:\haseebconsultancyweb\node_modules\next\dist\server\dev\next-dev-server.js:754:42)
+    at DevServer.findPageComponents (file://D:\haseebconsultancyweb\node_modules\next\dist\server\dev\next-dev-server.js:724:43)
+    at async DevServer.renderErrorToResponseImpl (file://D:\haseebconsultancyweb\node_modules\next\dist\server\base-server.js:1827:26)
+[  124397ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:757
+[  124432ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  124434ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  124497ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  124498ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  124522ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  124523ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  124616ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  124617ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  124918ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  124919ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  124935ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  124936ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  124953ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  124953ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125070ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125071ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125263ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125263ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125325ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125325ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125430ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125430ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125530ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125531ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125733ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125733ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125795ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125796ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125857ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125858ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125969ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  125970ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126049ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126050ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126173ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126173ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126210ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126210ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126286ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126287ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126420ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126420ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126476ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126477ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126527ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126528ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126644ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126645ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126730ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126731ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126861ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  126862ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  127124ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  127124ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  127128ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  127128ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  127222ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  127222ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  127275ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  127276ms] [ERROR] ./src/components/home/home-landing.tsx:5:1
+Error: Export FileSearch doesn't exist in target module
+   3 | import Link from "next/link";
+   4 | import { motion, useReducedMotion } from "motion/react";
+>  5 | import {
+     | ^^^^^^^
+>  6 |   ArrowRight,
+     | ^^^^^^^^^^^^^
+>  7 |   ArrowUpRight,
+     | ^^^^^^^^^^^^^^^
+>  8 |   Briefcase,
+     | ^^^^^^^^^^^^
+>  9 |   CheckCircle,
+     | ^^^^^^^^^^^^^^
+> 10 |   GraduationCap,
+     | ^^^^^^^^^^^^^^^^
+> 11 |   Compass,
+     | ^^^^^^^^^^
+> 12 |   FileSearch,
+     | ^^^^^^^^^^^^^
+> 13 |   Wallet,
+     | ^^^^^^^^^
+> 14 | } from "@phosphor-icons/react/ssr";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import { Button } from "@/components/ui/button";
+  16 | import { AfterEvaluation } from "@/components/home/after-evaluation";
+  17 | import { HeroFlight } from "@/components/home/hero-flight";
+
+The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-ssr] (ecmascript).
+Did you mean to import FileSearchIcon?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/home/home-landing.tsx
+    ./src/app/(site)/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1818
+[  127564ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:757
+[  142210ms] [LOG] [Fast Refresh] done in 5658ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:757
+[  142518ms] [LOG] [Fast Refresh] done in 5658ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:757
+[  142519ms] [LOG] [Fast Refresh] done in 5658ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:757
+[  142520ms] [LOG] [Fast Refresh] done in 5658ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:757
+[  142522ms] [LOG] [Fast Refresh] done in 5658ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:757
+[  142522ms] [LOG] [Fast Refresh] done in 5658ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:757
+[  146968ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:757
+[  154589ms] [LOG] [Fast Refresh] done in 7786ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:757
+[  232621ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1e8vcs8._.js:777
+[  233476ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1e8vcs8._.js:777
+[  329926ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1e8vcs8._.js:777
+[  330409ms] [LOG] [Fast Refresh] done in 582ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1e8vcs8._.js:777
+[  363242ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1e8vcs8._.js:777
+[  363266ms] [LOG] [Fast Refresh] done in 128ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1e8vcs8._.js:777
+[  364394ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1e8vcs8._.js:777
+[  366207ms] [LOG] [Fast Refresh] done in 1922ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1e8vcs8._.js:777
+[  369190ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1e8vcs8._.js:777
+[  371293ms] [LOG] [Fast Refresh] done in 2208ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1e8vcs8._.js:777

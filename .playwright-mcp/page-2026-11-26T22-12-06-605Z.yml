@@ -1,0 +1,139 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Parwaaz Consultancy home" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - img "Parwaaz Consultancy" [ref=e5]
+      - generic [ref=e6]:
+        - link "Free evaluation" [ref=e7] [cursor=pointer]:
+          - /url: /consultation
+        - button "Open menu" [ref=e9] [cursor=pointer]
+  - main [ref=e12]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - paragraph [ref=e17]: Consultation · Germany
+          - paragraph [ref=e18]: Step 1 of 7 · Goal
+        - progressbar [ref=e19]
+      - generic [ref=e21]:
+        - heading "What can we help you with?" [level=1] [ref=e22]
+        - paragraph [ref=e23]: Pick everything that applies. You can explain more later.
+      - generic [ref=e93]:
+        - generic [ref=e94]:
+          - text: Website
+          - textbox [ref=e95]
+        - generic [ref=e96]:
+          - generic [ref=e97]:
+            - generic [ref=e98]:
+              - paragraph [ref=e99]: I need help with
+              - generic [ref=e100]: Choose one or more
+            - generic [ref=e101]:
+              - button "Full master's application support Shortlist, documents, uni-assist / direct applications, visa" [ref=e102] [cursor=pointer]:
+                - generic [ref=e104]:
+                  - generic [ref=e105]: Full master's application support
+                  - generic [ref=e106]: Shortlist, documents, uni-assist / direct applications, visa
+              - button "Programme shortlisting Which German master's programmes fit my profile" [ref=e107] [cursor=pointer]:
+                - generic [ref=e109]:
+                  - generic [ref=e110]: Programme shortlisting
+                  - generic [ref=e111]: Which German master's programmes fit my profile
+              - button "Scholarships DAAD and other funding I can realistically win" [ref=e112] [cursor=pointer]:
+                - generic [ref=e114]:
+                  - generic [ref=e115]: Scholarships
+                  - generic [ref=e116]: DAAD and other funding I can realistically win
+              - button "SOP, CV & documents Motivation letter, Europass CV, LORs review" [ref=e117] [cursor=pointer]:
+                - generic [ref=e119]:
+                  - generic [ref=e120]: SOP, CV & documents
+                  - generic [ref=e121]: Motivation letter, Europass CV, LORs review
+              - button "Student visa & blocked account Appointment, Sperrkonto, insurance, interview prep" [ref=e122] [cursor=pointer]:
+                - generic [ref=e124]:
+                  - generic [ref=e125]: Student visa & blocked account
+                  - generic [ref=e126]: Appointment, Sperrkonto, insurance, interview prep
+              - button "Profile evaluation only An honest read of my chances before I commit" [ref=e127] [cursor=pointer]:
+                - generic [ref=e129]:
+                  - generic [ref=e130]: Profile evaluation only
+                  - generic [ref=e131]: An honest read of my chances before I commit
+            - alert [ref=e151]: Pick at least one thing we can help with.
+          - generic [ref=e132]:
+            - generic [ref=e133]:
+              - paragraph [ref=e134]: Target intake
+              - generic [ref=e135]: Winter semester starts October, summer starts April
+            - radiogroup [ref=e136]:
+              - button "Summer 2027" [ref=e137] [cursor=pointer]
+              - button "Winter 2027/28" [ref=e138] [cursor=pointer]
+              - button "Summer 2028" [ref=e139] [cursor=pointer]
+              - button "Winter 2028/29" [ref=e140] [cursor=pointer]
+              - button "Not decided" [ref=e141] [cursor=pointer]
+            - alert [ref=e152]: Please answer this.
+        - button "Continue" [active] [ref=e144] [cursor=pointer]
+      - paragraph [ref=e25]: About 5 minutes · your answers are saved on this device
+  - contentinfo [ref=e28]:
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e31]:
+          - link "Parwaaz Consultancy home" [ref=e32] [cursor=pointer]:
+            - /url: /
+            - img "Parwaaz Consultancy" [ref=e33]
+          - paragraph [ref=e34]: Honest answers for Pakistani students planning to study in Germany. We advise — universities decide.
+        - generic [ref=e35]:
+          - paragraph [ref=e36]: Explore
+          - list [ref=e37]:
+            - listitem [ref=e38]:
+              - link "Eligibility check" [ref=e39] [cursor=pointer]:
+                - /url: /check
+            - listitem [ref=e40]:
+              - link "Scholarship finder" [ref=e41] [cursor=pointer]:
+                - /url: /scholarships
+            - listitem [ref=e42]:
+              - link "Ausbildung" [ref=e43] [cursor=pointer]:
+                - /url: /ausbildung
+            - listitem [ref=e44]:
+              - link "Stories" [ref=e45] [cursor=pointer]:
+                - /url: /stories
+            - listitem [ref=e46]:
+              - link "Community" [ref=e47] [cursor=pointer]:
+                - /url: /community
+            - listitem [ref=e48]:
+              - link "Webinars" [ref=e49] [cursor=pointer]:
+                - /url: /webinars
+        - generic [ref=e50]:
+          - paragraph [ref=e51]: Tools & guides
+          - list [ref=e52]:
+            - listitem [ref=e53]:
+              - link "Grade converter" [ref=e54] [cursor=pointer]:
+                - /url: /tools/grade-converter
+            - listitem [ref=e55]:
+              - link "Cost calculator" [ref=e56] [cursor=pointer]:
+                - /url: /tools/cost-calculator
+            - listitem [ref=e57]:
+              - link "Guides" [ref=e58] [cursor=pointer]:
+                - /url: /guides
+            - listitem [ref=e59]:
+              - link "CS Master's hub" [ref=e60] [cursor=pointer]:
+                - /url: /study/computer-science
+            - listitem [ref=e61]:
+              - link "How we verify" [ref=e62] [cursor=pointer]:
+                - /url: /how-we-verify
+        - generic [ref=e63]:
+          - paragraph [ref=e64]: Company
+          - list [ref=e65]:
+            - listitem [ref=e66]:
+              - link "Services" [ref=e67] [cursor=pointer]:
+                - /url: /services
+            - listitem [ref=e68]:
+              - link "About" [ref=e69] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e70]:
+              - link "Contact" [ref=e71] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e72]:
+              - link "Privacy" [ref=e73] [cursor=pointer]:
+                - /url: /privacy
+            - listitem [ref=e74]:
+              - link "Terms" [ref=e75] [cursor=pointer]:
+                - /url: /terms
+            - listitem [ref=e76]:
+              - link "Disclaimer" [ref=e77] [cursor=pointer]:
+                - /url: /disclaimer
+      - paragraph [ref=e79]: © 2026 Parwaaz Consultancy. Program data is verified against official sources — always confirm on the university website before applying.
+  - button "Open Next.js Dev Tools" [ref=e146] [cursor=pointer]
+  - alert [ref=e150]

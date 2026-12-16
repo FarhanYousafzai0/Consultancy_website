@@ -1,0 +1,36 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e3]:
+    - complementary [ref=f3e4]:
+      - generic [ref=f3e5]:
+        - link "Parwaaz Consultancy home" [ref=f3e6] [cursor=pointer]:
+          - /url: /
+          - img "Parwaaz Consultancy" [ref=f3e7]
+        - paragraph [ref=f3e8]: Workspace
+        - navigation "Admin" [ref=f3e10]:
+          - link "Overview" [ref=f3e11] [cursor=pointer]:
+            - /url: /admin
+          - link "Consultations 0" [ref=f3e15] [cursor=pointer]:
+            - /url: /admin/consultations
+            - generic [ref=f3e18]:
+              - text: Consultations
+              - generic [ref=f3e19]: "0"
+          - link "Leads" [ref=f3e21] [cursor=pointer]:
+            - /url: /admin/leads
+          - link "Programs" [ref=f3e25] [cursor=pointer]:
+            - /url: /admin/programs
+          - link "Scholarships" [ref=f3e29] [cursor=pointer]:
+            - /url: /admin/scholarships
+          - link "Internships" [ref=f3e33] [cursor=pointer]:
+            - /url: /admin/internships
+    - main [ref=f3e37]:
+      - generic [ref=f3e38]:
+        - paragraph [ref=f3e39]: Admin workspace
+        - heading "Dashboard" [level=1] [ref=f3e40]
+  - button "Open Next.js Dev Tools" [ref=f3e79] [cursor=pointer]:
+    - generic [ref=f3e82]:
+      - text: Compiling
+      - generic [ref=f3e83]:
+        - generic [ref=f3e84]: .
+        - generic [ref=f3e85]: .
+        - generic [ref=f3e86]: .
+  - alert [ref=f3e87]

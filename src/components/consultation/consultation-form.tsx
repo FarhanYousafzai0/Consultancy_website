@@ -356,7 +356,7 @@ export function ConsultationForm({
 
             {current.key === "languages" ? (
               <>
-                {dropdown("english", "What's your IELTS, PTE or TOEFL score (or are you applying without IELTS)?", { groups: englishGroups, placeholder: "Choose or type your score", searchPlaceholder: "Type a score, e.g. 6.5" })}
+                {dropdown("english", "What's your English test score (or are you applying without IELTS)?", { groups: englishGroups, placeholder: "IELTS, PTE, TOEFL, Duolingo, MOI…", searchPlaceholder: "Search, or type e.g. Duolingo 115" })}
                 {draft.english === MOI_OPTION ? (
                   <p className="rounded-xl bg-muted px-4 py-3 text-sm">
                     An MOI (Medium of Instruction) letter from your university says your degree was taught in English.
@@ -365,7 +365,7 @@ export function ConsultationForm({
                 ) : null}
                 <Choices name="germanKnown" label="Do you have any German language proficiency?" options={yesNoOptions} value={draft.germanKnown} error={errors.germanKnown} onChange={(v) => set("germanKnown", v)} />
                 {draft.germanKnown === "yes"
-                  ? dropdown("germanDetail", "What's your German level?", { groups: germanGroups, placeholder: "Choose or type your level", searchPlaceholder: "Type your level, e.g. A2 Goethe" })
+                  ? dropdown("germanDetail", "What's your German level and certificate?", { groups: germanGroups, placeholder: "Goethe, telc, ÖSD, TestDaF…", searchPlaceholder: "Search, e.g. Goethe B1" })
                   : null}
               </>
             ) : null}
