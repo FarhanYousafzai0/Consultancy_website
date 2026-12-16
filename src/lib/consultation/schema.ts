@@ -1,8 +1,11 @@
 import { z } from "zod";
 
 /**
- * Consultation request — shared by the /consultation form (client) and
- * POST /api/consultation (server). Germany-only, master's-first.
+ * Free evaluation — shared by the /consultation form (client) and
+ * POST /api/consultation (server). Germany-only, master's-only.
+ *
+ * The first block of option lists below belongs to the earlier, longer form.
+ * It is no longer asked, but saved requests still need its labels in the admin.
  */
 
 export const serviceOptions = [
@@ -38,7 +41,7 @@ export const serviceOptions = [
   },
 ] as const;
 
-/** Parwaaz handles master's admissions only; the form no longer asks. */
+/** Parwaaz handles master's admissions only; the form never asks. */
 export const degreeLevelOptions = [
   { value: "master", label: "Master's", description: "MSc, MA, MBA, MEng, LLM" },
 ] as const;
@@ -192,114 +195,168 @@ export const referralOptions = [
   { value: "other", label: "Other" },
 ] as const;
 
+/* ---------- Current form ---------- */
+
+export const yesNoOptions = [
+  { value: "yes", label: "Yes" },
+  { value: "no", label: "No" },
+] as const;
+
+export const stageOptions = [
+  { value: "preparing", label: "Preparing to apply" },
+  { value: "started", label: "Started applying" },
+  { value: "applied", label: "Already applied" },
+] as const;
+
+export const readinessOptions = [
+  { value: "ready", label: "Yes, I'm ready to get started" },
+  { value: "family", label: "I'm interested but need to discuss with my family first" },
+  { value: "exploring", label: "I'm just exploring for now" },
+] as const;
+
 type Opt = readonly { value: string }[];
 const oneOf = <T extends Opt>(opts: T) =>
-  z.enum(opts.map((o) => o.value) as [T[number]["value"], ...T[number]["value"][]]);
+  z.enum(opts.map((o) => o.value) as [T[number]["value"], ...T[number]["value"][]], {
+    message: "Please choose an option.",
+  });
 
-/** Next four intakes from a given date. Winter starts Oct, summer starts Apr. */
-export function upcomingIntakes(now = new Date()): { value: string; label: string }[] {
-  const out: { value: string; label: string }[] = [];
-  let year = now.getFullYear();
-  // Applications for an intake close months earlier, so start from the next realistic one.
-  let semester: "summer" | "winter" = now.getMonth() < 6 ? "winter" : "summer";
-  if (semester === "summer") year += 1;
-  while (out.length < 4) {
-    out.push(
-      semester === "winter"
-        ? { value: `winter_${year}`, label: `Winter ${year}/${String(year + 1).slice(2)}` }
-        : { value: `summer_${year}`, label: `Summer ${year}` }
-    );
-    if (semester === "winter") {
-      semester = "summer";
-      year += 1;
-    } else {
-      semester = "winter";
-    }
-  }
-  out.push({ value: "undecided", label: "Not decided" });
-  return out;
+/** "When do you want to land in Germany?" — the first year follows the next realistic intake. */
+export function arrivalOptions(now = new Date()): { value: string; label: string }[] {
+  // Winter applications close in July, so from July the next realistic arrival is next year.
+  const first = now.getMonth() < 6 ? now.getFullYear() : now.getFullYear() + 1;
+  return [
+    { value: `by_${first}`, label: `As soon as possible (${first})` },
+    { value: `by_${first + 1}`, label: `In ${first + 1}` },
+    { value: "later", label: "Later" },
+  ];
 }
 
 const phoneRe = /^\+?[0-9][0-9\s-]{8,16}$/;
+const text = (message: string, max: number) =>
+  z.string({ message }).trim().min(1, message).max(max, `Keep this under ${max} characters.`);
+const optionalText = (max: number) =>
+  z.string().trim().max(max, `Keep this under ${max} characters.`).default("");
 
-export const stepSchemas = {
-  service: z.object({
-    services: z
-      .array(oneOf(serviceOptions), { message: "Pick at least one thing we can help with." })
-      .min(1, "Pick at least one thing we can help with."),
-    degreeLevel: z.literal("master").default("master"),
-    intake: z.string().min(1, "Choose your target intake."),
+const languagesSchema = z.object({
+  english: text("Enter your score, or the score you expect.", 120),
+  germanKnown: oneOf(yesNoOptions),
+  germanDetail: optionalText(160),
+});
+
+/** German level is only asked (and then required) after "Yes". */
+const needsGermanDetail = (v: { germanKnown?: string; germanDetail?: string }) =>
+  v.germanKnown !== "yes" || Boolean(v.germanDetail);
+const germanDetailIssue = { path: ["germanDetail"], message: "Enter your German level, e.g. A2." };
+
+const fieldsets = {
+  goal: z.object({
+    studyField: oneOf(fieldOptions),
+    intake: z
+      .string({ message: "Please choose an option." })
+      .regex(/^(by_20\d{2}|later)$/, "Please choose an option."),
+  }),
+  degree: z.object({
+    degreeCompleted: oneOf(yesNoOptions),
+    expectedResult: optionalText(160),
+    grade: text("Enter your percentage or CGPA.", 60).regex(/\d/, "Enter a number, e.g. 3.12 or 72%."),
+    degreeTitle: text("Enter your degree, e.g. BS Computer Science (4 year).", 160),
+  }),
+  languages: languagesSchema,
+  help: z.object({
+    stage: oneOf(stageOptions),
+    helpWith: text("Tell us what you need help with.", 1500),
+  }),
+  ready: z.object({
+    readiness: oneOf(readinessOptions),
   }),
   about: z.object({
-    fullName: z.string().trim().min(2, "Enter your full name.").max(120),
-    email: z.string().trim().email("Enter a valid email address."),
-    phone: z.string().trim().regex(phoneRe, "Enter a valid WhatsApp number, e.g. +92 300 1234567."),
-    city: z.string().trim().min(2, "Enter your city.").max(80),
-    birthYear: z
-      .number()
-      .int()
-      .min(1960, "Check your birth year.")
-      .max(new Date().getFullYear() - 14, "Check your birth year.")
-      .nullish()
-      .transform((v) => v ?? null),
+    fullName: text("Enter your name.", 120),
+    email: z.string({ message: "Enter your email." }).trim().email("Enter a valid email address."),
   }),
-  academics: z.object({
-    qualification: oneOf(qualificationOptions),
-    degreeTitle: z.string().trim().min(2, "Enter your degree, e.g. BS Computer Science.").max(160),
-    university: z.string().trim().min(2, "Enter your university.").max(160),
-    degreeStatus: oneOf(degreeStatusOptions),
-    graduationYear: z.number().int().min(1980).max(2035, "Check the year."),
-    gradeSystem: oneOf(gradeSystemOptions),
-    gradeValue: z.number({ message: "Enter your grade." }).positive("Enter your grade."),
-    backlogs: oneOf(backlogOptions),
-    hecAttestation: oneOf(hecOptions),
+  reach: z.object({
+    phone: z
+      .string({ message: "Enter your WhatsApp number." })
+      .trim()
+      .regex(phoneRe, "Enter a valid WhatsApp number, e.g. +92 300 1234567."),
+    city: text("Enter your city and country, e.g. Karachi, Pakistan.", 120),
   }),
-  tests: z.object({
-    englishTest: oneOf(englishTestOptions),
-    englishScore: z.number().positive().nullish().transform((v) => v ?? null),
-    germanLevel: oneOf(germanLevelOptions),
-    gmatGre: oneOf(gmatGreOptions),
-    gmatGreScore: z.number().positive().nullish().transform((v) => v ?? null),
-    workExperience: oneOf(workExperienceOptions),
-    workRole: z.string().trim().max(160).default(""),
-  }),
-  plan: z.object({
-    fields: z
-      .array(oneOf(fieldOptions), { message: "Pick at least one field." })
-      .min(1, "Pick at least one field.")
-      .max(3, "Pick up to three."),
-    targetProgrammes: z.string().trim().max(400).default(""),
-    teachingLanguage: oneOf(teachingLanguageOptions),
-    universityType: oneOf(universityTypeOptions),
-    funding: oneOf(fundingOptions),
-    fundingSources: z.array(oneOf(fundingSourceOptions)).default([]),
-    passport: oneOf(passportOptions),
-    visaRefusal: oneOf(refusalOptions),
-    applicationStage: oneOf(applicationStageOptions),
-  }),
-  contact: z.object({
-    contactChannel: oneOf(contactChannelOptions),
-    contactTime: oneOf(contactTimeOptions),
-    referral: z.union([oneOf(referralOptions), z.literal("")]).default(""),
-    notes: z.string().trim().max(1500).default(""),
-    consent: z.literal(true, { message: "Please allow us to contact you about this request." }),
+  extra: z.object({
+    notes: optionalText(1500),
   }),
 } as const;
 
-export const consultationSchema = stepSchemas.service
-  .extend(stepSchemas.about.shape)
-  .extend(stepSchemas.academics.shape)
-  .extend(stepSchemas.tests.shape)
-  .extend(stepSchemas.plan.shape)
-  .extend(stepSchemas.contact.shape)
-  .superRefine((v, ctx) => {
-    const max = v.gradeSystem === "cgpa4" ? 4 : v.gradeSystem === "cgpa5" ? 5 : 100;
-    if (v.gradeValue > max) {
-      ctx.addIssue({ code: "custom", path: ["gradeValue"], message: `Grade can't be above ${max}.` });
-    }
-  });
+export const stepSchemas = {
+  ...fieldsets,
+  languages: languagesSchema.refine(needsGermanDetail, germanDetailIssue),
+} as const;
+
+export const consultationSchema = z
+  .object({ degreeLevel: z.literal("master").default("master") })
+  .extend(fieldsets.goal.shape)
+  .extend(fieldsets.degree.shape)
+  .extend(fieldsets.languages.shape)
+  .extend(fieldsets.help.shape)
+  .extend(fieldsets.ready.shape)
+  .extend(fieldsets.about.shape)
+  .extend(fieldsets.reach.shape)
+  .extend(fieldsets.extra.shape)
+  .refine(needsGermanDetail, germanDetailIssue)
+  // Drop follow-up answers that no longer apply (typed, then the parent answer changed).
+  .transform((v) => ({
+    ...v,
+    expectedResult: v.degreeCompleted === "no" ? v.expectedResult : "",
+    germanDetail: v.germanKnown === "yes" ? v.germanDetail : "",
+  }));
 
 export type ConsultationInput = z.infer<typeof consultationSchema>;
+
+/** Answers saved by the earlier form. Read-only: nothing writes this shape any more. */
+export type LegacyConsultationAnswers = {
+  services: string[];
+  degreeLevel: string;
+  intake: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  city: string;
+  birthYear: number | null;
+  qualification: string;
+  degreeTitle: string;
+  university: string;
+  degreeStatus: string;
+  graduationYear: number;
+  gradeSystem: string;
+  gradeValue: number;
+  backlogs: string;
+  hecAttestation: string;
+  englishTest: string;
+  englishScore: number | null;
+  germanLevel: string;
+  gmatGre: string;
+  gmatGreScore: number | null;
+  workExperience: string;
+  workRole: string;
+  fields: string[];
+  targetProgrammes: string;
+  teachingLanguage: string;
+  universityType: string;
+  funding: string;
+  fundingSources: string[];
+  passport: string;
+  visaRefusal: string;
+  applicationStage: string;
+  contactChannel: string;
+  contactTime: string;
+  referral: string;
+  notes: string;
+  consent: boolean;
+};
+
+export type ConsultationAnswers = ConsultationInput | LegacyConsultationAnswers;
+
+export function isLegacyAnswers(a: ConsultationAnswers): a is LegacyConsultationAnswers {
+  return !("studyField" in a);
+}
 
 export function labelOf(opts: readonly { value: string; label: string }[], value: string | null | undefined) {
   if (!value) return "—";

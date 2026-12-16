@@ -1,0 +1,121 @@
+- generic:
+  - generic [active]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - navigation [ref=e6]:
+          - button [disabled] [ref=e7]:
+            - img "previous" [ref=e8]
+          - generic [ref=e10]:
+            - generic [ref=e11]: 1/
+            - generic [ref=e12]: "1"
+          - button [disabled] [ref=e13]:
+            - img "next" [ref=e14]
+        - link "Next.js 16.3.8 (stale) Turbopack" [ref=e17] [cursor=pointer]:
+          - /url: https://nextjs.org/docs/messages/version-staleness
+          - generic "There is a newer version (16.4.6) available, upgrade recommended!" [ref=e20]: Next.js 16.3.8 (stale)
+          - generic [ref=e21]: Turbopack
+      - dialog "Build Error" [ref=e23]:
+        - generic [ref=e26]:
+          - generic [ref=e28]:
+            - generic [ref=e29]:
+              - generic [ref=e30]: Build Error
+              - generic [ref=e32]:
+                - button "Copy Error Info" [ref=e33] [cursor=pointer]
+                - button "No related documentation found" [disabled] [ref=e36]
+                - button "Attach Node.js inspector" [ref=e39] [cursor=pointer]
+            - generic [ref=e48]: Export FileSearch doesn't exist in target module
+          - generic [ref=e51]:
+            - generic [ref=e53]:
+              - generic [ref=e58]: ./src/components/home/home-landing.tsx (5:1)
+              - button "Open in editor" [ref=e59] [cursor=pointer]
+            - generic [ref=e64]:
+              - generic [ref=e65]: "Error: Export FileSearch doesn't exist in target module"
+              - generic [ref=e66]: 3 |
+              - text: import Link from "next/link"
+              - generic [ref=e67]: ;
+              - generic [ref=e68]: 4 |
+              - text: import
+              - generic [ref=e69]: "{ motion, useReducedMotion }"
+              - text: from "motion/react"
+              - generic [ref=e70]: ;
+              - text: ">"
+              - generic [ref=e71]: 5 |
+              - text: import
+              - generic [ref=e72]: "{"
+              - generic [ref=e73]: "|"
+              - text: ^^^^^^^ >
+              - generic [ref=e74]: 6 |
+              - text: ArrowRight
+              - generic [ref=e75]: ","
+              - generic [ref=e76]: "|"
+              - text: ^^^^^^^^^^^^^ >
+              - generic [ref=e77]: 7 |
+              - text: ArrowUpRight
+              - generic [ref=e78]: ","
+              - generic [ref=e79]: "|"
+              - text: ^^^^^^^^^^^^^^^ >
+              - generic [ref=e80]: 8 |
+              - text: Briefcase
+              - generic [ref=e81]: ","
+              - generic [ref=e82]: "|"
+              - text: ^^^^^^^^^^^^ >
+              - generic [ref=e83]: 9 |
+              - text: CheckCircle
+              - generic [ref=e84]: ","
+              - generic [ref=e85]: "|"
+              - text: ^^^^^^^^^^^^^^ >
+              - generic [ref=e86]: 10 |
+              - text: GraduationCap
+              - generic [ref=e87]: ","
+              - generic [ref=e88]: "|"
+              - text: ^^^^^^^^^^^^^^^^ >
+              - generic [ref=e89]: 11 |
+              - text: Compass
+              - generic [ref=e90]: ","
+              - generic [ref=e91]: "|"
+              - text: ^^^^^^^^^^ >
+              - generic [ref=e92]: 12 |
+              - text: FileSearch
+              - generic [ref=e93]: ","
+              - generic [ref=e94]: "|"
+              - text: ^^^^^^^^^^^^^ >
+              - generic [ref=e95]: 13 |
+              - text: Wallet
+              - generic [ref=e96]: ","
+              - generic [ref=e97]: "|"
+              - text: ^^^^^^^^^ >
+              - generic [ref=e98]: 14 |
+              - generic [ref=e99]: "}"
+              - text: from "@phosphor-icons/react/ssr"
+              - generic [ref=e100]: ;
+              - generic [ref=e101]: "|"
+              - text: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              - generic [ref=e102]: 15 |
+              - text: import
+              - generic [ref=e103]: "{"
+              - text: Button
+              - generic [ref=e104]: "}"
+              - text: from "@/components/ui/button"
+              - generic [ref=e105]: ;
+              - generic [ref=e106]: 16 |
+              - text: import
+              - generic [ref=e107]: "{"
+              - text: AfterEvaluation
+              - generic [ref=e108]: "}"
+              - text: from "@/components/home/after-evaluation"
+              - generic [ref=e109]: ;
+              - generic [ref=e110]: 17 |
+              - text: import
+              - generic [ref=e111]: "{"
+              - text: HeroFlight
+              - generic [ref=e112]: "}"
+              - text: from "@/components/home/hero-flight"
+              - generic [ref=e113]: "; The export FileSearch was not found in module [project]/node_modules/@phosphor-icons/react/dist/ssr/index.es.js [app-client] (ecmascript). Did you mean to import FileSearchIcon? All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist. Import trace: Server Component: ./src/components/home/home-landing.tsx ./src/app/(site)/page.tsx"
+    - generic [ref=e118] [cursor=pointer]:
+      - button "Open Next.js Dev Tools" [ref=e119]
+      - button "Open issues overlay" [ref=e124]:
+        - generic [ref=e125]:
+          - generic [aria-hidden] [ref=e126]: "0"
+          - generic [ref=e127]: "1"
+        - generic [ref=e128]: Issue
+  - alert [ref=e129]

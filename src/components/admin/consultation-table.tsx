@@ -12,7 +12,14 @@ import {
 } from "@phosphor-icons/react";
 import { Badge } from "@/components/ui/badge";
 import { intakeLabel } from "@/lib/consultation/summary";
-import { gradeSystemOptions, labelOf, serviceOptions } from "@/lib/consultation/schema";
+import {
+  fieldOptions,
+  gradeSystemOptions,
+  isLegacyAnswers,
+  labelOf,
+  serviceOptions,
+  type ConsultationAnswers,
+} from "@/lib/consultation/schema";
 import type { ConsultationRecord } from "@/lib/db/consultations";
 
 const columns = [
@@ -84,18 +91,14 @@ export function ConsultationTable({ items }: { items: ConsultationRecord[] }) {
                 </td>
                 <td className="px-4 py-4 text-muted-foreground">
                   <p className="text-foreground">{c.answers.degreeTitle}</p>
-                  <p className="max-w-[13rem] truncate text-xs">{c.answers.university}</p>
-                  <p>
-                    {c.answers.gradeValue} {labelOf(gradeSystemOptions, c.answers.gradeSystem)}
-                    {c.answers.englishScore != null
-                      ? ` · ${c.answers.englishTest.toUpperCase()} ${c.answers.englishScore}`
-                      : ""}
-                  </p>
+                  {profileLines(c.answers).map((line) => (
+                    <p key={line} className="max-w-[13rem] truncate">{line}</p>
+                  ))}
                 </td>
                 <td className="max-w-xs px-4 py-4 text-muted-foreground">
                   <span className="capitalize text-foreground">{c.degreeLevel}</span>
                   {" · "}
-                  {c.answers.services.map((s) => labelOf(serviceOptions, s)).join(", ")}
+                  {wants(c.answers)}
                 </td>
                 <td className="px-4 py-4">{intakeLabel(c.intake)}</td>
                 <td className="px-4 py-4">
@@ -110,6 +113,18 @@ export function ConsultationTable({ items }: { items: ConsultationRecord[] }) {
       </table>
     </div>
   );
+}
+
+function profileLines(a: ConsultationAnswers): string[] {
+  if (!isLegacyAnswers(a)) return [`Grade: ${a.grade}`, `English: ${a.english}`];
+  const english = a.englishScore != null ? ` · ${a.englishTest.toUpperCase()} ${a.englishScore}` : "";
+  return [a.university, `${a.gradeValue} ${labelOf(gradeSystemOptions, a.gradeSystem)}${english}`];
+}
+
+function wants(a: ConsultationAnswers) {
+  return isLegacyAnswers(a)
+    ? a.services.map((s) => labelOf(serviceOptions, s)).join(", ")
+    : labelOf(fieldOptions, a.studyField);
 }
 
 function statusClass(status: ConsultationRecord["status"]) {

@@ -14,7 +14,7 @@ import {
   Phone,
   UserCircle,
 } from "@phosphor-icons/react/dist/ssr";
-import { labelOf, hecOptions, passportOptions } from "@/lib/consultation/schema";
+import { hecOptions, isLegacyAnswers, labelOf, passportOptions } from "@/lib/consultation/schema";
 
 export const metadata = { title: "Admin · Consultation" };
 
@@ -92,6 +92,8 @@ export default async function AdminConsultationDetail({
               </a>
             </div>
           </div>
+          {/* Only the earlier form asked about passport and HEC attestation. */}
+          {isLegacyAnswers(c.answers) ? (
           <div className="rounded-[1.25rem] bg-white p-5 shadow-card ring-1 ring-black/[0.03]">
             <h2 className="flex items-center gap-2 font-extrabold"><IdentificationCard className="size-5 text-forest" weight="duotone" />Document readiness</h2>
             <p className="mt-2 text-sm text-muted-foreground">The evaluation captures readiness signals. File uploads are not attached to this consultation record yet.</p>
@@ -103,6 +105,7 @@ export default async function AdminConsultationDetail({
             </dl>
             <div className="mt-4 flex items-center gap-2 rounded-xl bg-muted p-3 text-xs text-muted-foreground"><ArchiveTrayIcon className="size-4 shrink-0" />Upload storage can be connected here in the next feature pass.</div>
           </div>
+          ) : null}
           <ConsultationAdminControls id={c.id} status={c.status} adminNotes={c.adminNotes} />
         </aside>
       </div>

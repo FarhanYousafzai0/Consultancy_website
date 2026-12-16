@@ -1,9 +1,57 @@
 /**
- * Option lists for the searchable dropdowns in the consultation form.
- * Students can always type their own value if theirs is missing.
+ * Suggestions for the dropdowns in the free evaluation form.
+ * Every one of them also accepts a typed answer, so these lists need not be complete.
  */
 
 export type ComboGroup = { heading: string; options: string[] };
+
+const steps = (from: number, to: number, step: number) =>
+  Array.from({ length: Math.round((from - to) / step) + 1 }, (_, i) => (from - i * step).toFixed(1));
+
+export const gradeGroups: ComboGroup[] = [
+  {
+    heading: "CGPA out of 4",
+    options: [...steps(4, 2, 0.1).map((g) => `${g} out of 4`), "Below 2.0 out of 4"],
+  },
+  {
+    heading: "Percentage",
+    options: ["90% or above", "85–89%", "80–84%", "75–79%", "70–74%", "65–69%", "60–64%", "55–59%", "50–54%", "Below 50%"],
+  },
+];
+
+/** English-medium graduates can sometimes apply with a Medium of Instruction letter instead of a test. */
+export const MOI_OPTION = "Without IELTS (MOI letter)";
+
+export const englishGroups: ComboGroup[] = [
+  { heading: "No IELTS", options: [MOI_OPTION, "No test yet"] },
+  { heading: "IELTS", options: steps(9, 4, 0.5).map((b) => `IELTS ${b}`) },
+  { heading: "IELTS not taken yet", options: steps(8, 5, 0.5).map((b) => `Expected IELTS ${b}`) },
+  { heading: "PTE", options: ["PTE 80 or above", "PTE 70–79", "PTE 60–69", "PTE 50–59", "PTE below 50"] },
+  { heading: "TOEFL", options: ["TOEFL 100 or above", "TOEFL 90–99", "TOEFL 80–89", "TOEFL 70–79", "TOEFL below 70"] },
+  {
+    heading: "Duolingo",
+    options: ["Duolingo 120 or above", "Duolingo 110–119", "Duolingo 100–109", "Duolingo 90–99", "Duolingo below 90"],
+  },
+  { heading: "Cambridge", options: ["Cambridge C2 Proficiency", "Cambridge C1 Advanced", "Cambridge B2 First"] },
+];
+
+const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+export const germanGroups: ComboGroup[] = [
+  { heading: "No certificate yet", options: levels.map((l) => `${l}, no certificate`) },
+  { heading: "Goethe-Institut", options: levels.map((l) => `Goethe ${l}`) },
+  { heading: "telc", options: levels.map((l) => `telc ${l}`) },
+  { heading: "ÖSD", options: levels.map((l) => `ÖSD ${l}`) },
+  { heading: "TestDaF", options: ["TestDaF TDN 3", "TestDaF TDN 4", "TestDaF TDN 5"] },
+  { heading: "DSH", options: ["DSH-1", "DSH-2", "DSH-3"] },
+];
+
+/** The next 18 months, e.g. "June 2027". */
+export function resultMonths(now = new Date()): string[] {
+  return Array.from({ length: 18 }, (_, i) =>
+    new Date(now.getFullYear(), now.getMonth() + i, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" })
+  );
+}
 
 export const degreeGroups: ComboGroup[] = [
   {
@@ -151,107 +199,7 @@ export const degreeGroups: ComboGroup[] = [
   },
 ];
 
-export const universityGroups: ComboGroup[] = [
-  {
-    heading: "Islamabad / Rawalpindi",
-    options: [
-      "NUST – National University of Sciences & Technology",
-      "COMSATS University Islamabad",
-      "FAST-NUCES Islamabad",
-      "Quaid-i-Azam University",
-      "PIEAS – Pakistan Institute of Engineering & Applied Sciences",
-      "Air University",
-      "Bahria University",
-      "International Islamic University Islamabad",
-      "NUML – National University of Modern Languages",
-      "Capital University of Science & Technology (CUST)",
-      "Riphah International University",
-      "Institute of Space Technology (IST)",
-      "Fatima Jinnah Women University",
-      "PMAS Arid Agriculture University",
-      "Allama Iqbal Open University (AIOU)",
-      "Virtual University of Pakistan",
-    ],
-  },
-  {
-    heading: "Punjab",
-    options: [
-      "LUMS – Lahore University of Management Sciences",
-      "University of the Punjab",
-      "UET Lahore",
-      "UET Taxila",
-      "FAST-NUCES Lahore",
-      "FAST-NUCES Chiniot-Faisalabad",
-      "Government College University Lahore",
-      "Information Technology University (ITU)",
-      "University of Management & Technology (UMT)",
-      "University of Central Punjab (UCP)",
-      "The University of Lahore",
-      "Forman Christian College",
-      "Kinnaird College for Women",
-      "Lahore College for Women University",
-      "King Edward Medical University",
-      "University of Health Sciences Lahore",
-      "University of Agriculture Faisalabad",
-      "Government College University Faisalabad",
-      "National Textile University",
-      "Bahauddin Zakariya University",
-      "The Islamia University of Bahawalpur",
-      "University of Sargodha",
-      "University of Gujrat",
-      "University of Sialkot",
-      "COMSATS Lahore / Wah / Sahiwal / Vehari",
-    ],
-  },
-  {
-    heading: "Sindh",
-    options: [
-      "IBA Karachi",
-      "NED University of Engineering & Technology",
-      "University of Karachi",
-      "FAST-NUCES Karachi",
-      "Habib University",
-      "Aga Khan University",
-      "Dow University of Health Sciences",
-      "Ziauddin University",
-      "SZABIST",
-      "Iqra University",
-      "Sir Syed University of Engineering & Technology",
-      "Mehran University of Engineering & Technology",
-      "University of Sindh",
-      "Sukkur IBA University",
-      "Shah Abdul Latif University",
-      "Indus University",
-    ],
-  },
-  {
-    heading: "Khyber Pakhtunkhwa",
-    options: [
-      "GIK Institute (GIKI)",
-      "UET Peshawar",
-      "University of Peshawar",
-      "FAST-NUCES Peshawar",
-      "Institute of Management Sciences Peshawar",
-      "Abdul Wali Khan University Mardan",
-      "Hazara University",
-      "University of Malakand",
-      "Khyber Medical University",
-      "University of Swat",
-    ],
-  },
-  {
-    heading: "Balochistan, AJK & GB",
-    options: [
-      "University of Balochistan",
-      "BUITEMS",
-      "University of Azad Jammu & Kashmir",
-      "Mirpur University of Science & Technology (MUST)",
-      "Karakoram International University",
-    ],
-  },
-];
-
-export const cityOptions: string[] = [
+const cities = [
   "Islamabad", "Rawalpindi", "Lahore", "Karachi", "Faisalabad", "Multan", "Peshawar",
   "Quetta", "Hyderabad", "Gujranwala", "Sialkot", "Gujrat", "Sargodha", "Bahawalpur",
   "Sahiwal", "Sheikhupura", "Jhelum", "Wah Cantt", "Attock", "Chakwal", "Kasur", "Okara",
@@ -259,14 +207,6 @@ export const cityOptions: string[] = [
   "Abbottabad", "Mardan", "Swat", "Mansehra", "Kohat", "Dera Ismail Khan", "Nowshera",
   "Sukkur", "Larkana", "Nawabshah", "Mirpur Khas", "Gwadar", "Turbat",
   "Muzaffarabad", "Mirpur AJK", "Gilgit", "Skardu",
-  "Outside Pakistan",
 ];
 
-/** Newest first. */
-export function yearOptions(from: number, to: number): string[] {
-  const out: string[] = [];
-  for (let y = to; y >= from; y--) out.push(String(y));
-  return out;
-}
-
-export const ieltsBands = ["9.0", "8.5", "8.0", "7.5", "7.0", "6.5", "6.0", "5.5", "5.0", "4.5", "4.0"];
+export const cityOptions = cities.map((c) => `${c}, Pakistan`);

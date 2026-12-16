@@ -32,7 +32,7 @@ export async function notifyNewConsultation(record: ConsultationRecord) {
         from,
         to: team,
         replyTo: record.email,
-        subject: `New consultation ${record.reference} · ${record.fullName}`,
+        subject: `New evaluation ${record.reference} · ${record.fullName}`,
         text: [
           `Reference: ${record.reference}`,
           ...lines,
@@ -46,12 +46,12 @@ export async function notifyNewConsultation(record: ConsultationRecord) {
     resend.emails.send({
       from,
       to: record.email,
-      subject: `We received your consultation request (${record.reference})`,
+      subject: `We received your evaluation request (${record.reference})`,
       text: [
         `Hi ${record.fullName.split(" ")[0]},`,
         "",
-        `Thanks for requesting a consultation with Parwaaz. Your reference is ${record.reference}.`,
-        "Thank you so much for completing your evaluation with us. Our team will review your profile and contact you within 1 business day on your preferred channel.",
+        `Thanks for requesting a free evaluation with Parwaaz. Your reference is ${record.reference}.`,
+        "Thank you so much for completing your evaluation with us. Our team will review your profile and message you on WhatsApp within 24 hours.",
         "",
         "Parwaaz Consultancy",
       ].join("\n"),

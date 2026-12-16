@@ -2,24 +2,52 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  CheckCircle,
-  Clock,
-  GraduationCap,
-  Lock,
-  PencilSimple,
-  Target,
-  Translate,
-  User,
-  Wallet,
-  ChatCircle,
-} from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, Check, GraduationCap } from "@phosphor-icons/react";
 import { cn } from "cn";
 import { motion, useReducedMotion } from "motion/react";
-import { StepRail } from "@/components/consultation/step-rail";
+import { Button } from "@/components/ui/button";
+import { Combobox } from "@/components/ui/combobox";
+import { Input } from "@/components/ui/input";
+import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
+import { useEligibilityHydrated, useEligibilityStore } from "@/lib/eligibility";
+import {
+  arrivalOptions,
+  englishTestOptions,
+  fieldOptions,
+  germanLevelOptions,
+  labelOf,
+  readinessOptions,
+  stageOptions,
+  stepSchemas,
+  yesNoOptions,
+  type ConsultationInput,
+} from "@/lib/consultation/schema";
+import {
+  cityOptions,
+  degreeGroups,
+  englishGroups,
+  germanGroups,
+  gradeGroups,
+  MOI_OPTION,
+  resultMonths,
+} from "@/lib/consultation/lists";
+import { whatsappLink } from "@/lib/site";
+
+type Draft = Partial<ConsultationInput>;
+type StepKey = keyof typeof stepSchemas;
+
+const DRAFT_KEY = "parwaz-evaluation-draft";
+
+const STEPS: readonly { key: StepKey; label: string }[] = [
+  { key: "goal", label: "Your goal" },
+  { key: "degree", label: "Your education" },
+  { key: "languages", label: "Languages" },
+  { key: "help", label: "Your application" },
+  { key: "ready", label: "Getting started" },
+  { key: "about", label: "About you" },
+  { key: "reach", label: "How to reach you" },
+  { key: "extra", label: "Anything else" },
+];
 
 // Enter-only step transitions: a keyed remount slides in from the direction of travel.
 // (No exit animation — "wait" mode can leave the form blank if an exit stalls.)
@@ -27,142 +55,18 @@ const slide = {
   enter: (dir: number) => ({ opacity: 0, x: dir * 24 }),
   center: { opacity: 1, x: 0 },
 };
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
-import { useEligibilityHydrated, useEligibilityStore } from "@/lib/eligibility";
-import {
-  applicationStageOptions,
-  backlogOptions,
-  contactChannelOptions,
-  contactTimeOptions,
-  degreeStatusOptions,
-  englishTestOptions,
-  fieldOptions,
-  fundingOptions,
-  fundingSourceOptions,
-  germanLevelOptions,
-  gmatGreOptions,
-  gradeSystemOptions,
-  hecOptions,
-  passportOptions,
-  qualificationOptions,
-  referralOptions,
-  refusalOptions,
-  serviceOptions,
-  stepSchemas,
-  teachingLanguageOptions,
-  universityTypeOptions,
-  upcomingIntakes,
-  workExperienceOptions,
-  type ConsultationInput,
-} from "@/lib/consultation/schema";
-import { summarySections } from "@/lib/consultation/summary";
-import {
-  cityOptions,
-  degreeGroups,
-  ieltsBands,
-  universityGroups,
-  yearOptions,
-} from "@/lib/consultation/lists";
-import { Combobox } from "@/components/ui/combobox";
-
-const THIS_YEAR = new Date().getFullYear();
-const birthYears = yearOptions(1970, THIS_YEAR - 16);
-const graduationYears = yearOptions(1990, THIS_YEAR + 4);
-import { whatsappLink } from "@/lib/site";
-
-type Draft = {
-  [K in keyof ConsultationInput]?: ConsultationInput[K] | null;
-};
-
-const DRAFT_KEY = "parwaz-consultation-draft";
-
-const STEPS = [
-  {
-    key: "service",
-    short: "Goal",
-    icon: Target,
-    title: "What can we help you with?",
-    subtitle: "Pick everything that applies. You can explain more later.",
-    why: "The consultant knows what you want before they open your profile.",
-  },
-  {
-    key: "about",
-    short: "About you",
-    icon: User,
-    title: "Tell us about yourself",
-    subtitle: "So the right consultant can reach you.",
-    why: "We reply on WhatsApp first — most students in Pakistan prefer it.",
-  },
-  {
-    key: "academics",
-    short: "Academics",
-    icon: GraduationCap,
-    title: "Your academic background",
-    subtitle: "German universities decide mostly on your bachelor's — this is the core of your profile.",
-    why: "Grade, subject fit and 16 years of education decide which master's programmes are realistic.",
-  },
-  {
-    key: "tests",
-    short: "Tests & work",
-    icon: Translate,
-    title: "Language tests & experience",
-    subtitle: "Estimates are fine if you haven't taken a test yet.",
-    why: "English scores filter programmes; work experience opens scholarships like DAAD EPOS.",
-  },
-  {
-    key: "plan",
-    short: "Plan & funding",
-    icon: Wallet,
-    title: "Your plan and funding",
-    subtitle: "Be honest — it helps us give advice that actually works for you.",
-    why: "Funding and visa history change which route and timeline we recommend.",
-  },
-  {
-    key: "contact",
-    short: "Contact",
-    icon: ChatCircle,
-    title: "How should we reach you?",
-    subtitle: "Pick the channel and time that's easiest for you.",
-    why: "We only use your details to respond to this request.",
-  },
-  {
-    key: "review",
-    short: "Review",
-    icon: CheckCircle,
-    title: "Check before sending",
-    subtitle: "Edit any section if something's wrong.",
-    why: "A complete profile means a useful first call, not a questionnaire.",
-  },
-] as const;
-
-type StepKey = (typeof STEPS)[number]["key"];
-
-const qualificationFromCheck: Record<string, ConsultationInput["qualification"]> = {
-  bs_4year: "bs_4year",
-  ba_bsc_2year: "ba_bsc_2year",
-  ba_bsc_2year_plus_masters: "ba_bsc_2year_plus_masters",
-};
-
-const numOrNull = (v: string) => {
-  if (v.trim() === "") return null;
-  const n = Number(v);
-  return Number.isFinite(n) ? n : null;
-};
 
 export function ConsultationForm({
   initialName,
   initialEmail,
-  initialService,
 }: {
   initialName?: string | null;
   initialEmail?: string | null;
-  initialService?: string | null;
 }) {
-  const intakes = useMemo(() => upcomingIntakes(), []);
+  const arrivals = useMemo(() => arrivalOptions(), []);
+  const months = useMemo(() => resultMonths(), []);
   const [step, setStep] = useState(0);
-  const [maxReached, setMaxReached] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [draft, setDraft] = useState<Draft>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loaded, setLoaded] = useState(false);
@@ -171,7 +75,6 @@ export function ConsultationForm({
   const [reference, setReference] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const [direction, setDirection] = useState(1);
   const reduceMotion = useReducedMotion();
 
   const check = useEligibilityStore();
@@ -187,71 +90,49 @@ export function ConsultationForm({
     } catch {
       /* private mode etc. */
     }
-    const fromCheck: Draft = {};
-    if (check.qualification && qualificationFromCheck[check.qualification]) {
-      fromCheck.qualification = qualificationFromCheck[check.qualification];
-    }
-    if (check.gradeSystem) fromCheck.gradeSystem = check.gradeSystem as ConsultationInput["gradeSystem"];
-    if (check.gradeValue != null) fromCheck.gradeValue = check.gradeValue;
-    if (check.field) fromCheck.fields = [check.field as ConsultationInput["fields"][number]];
-    if (check.englishTest) fromCheck.englishTest = check.englishTest as ConsultationInput["englishTest"];
-    if (check.englishScore != null) fromCheck.englishScore = check.englishScore;
-    if (check.germanLevel) fromCheck.germanLevel = check.germanLevel as ConsultationInput["germanLevel"];
-
-    const service = serviceOptions.find((s) => s.value === initialService)?.value;
     const base: Draft = {
-      degreeLevel: "master",
-      services: service ? [service] : undefined,
       fullName: initialName ?? undefined,
       email: initialEmail ?? undefined,
-      contactChannel: "whatsapp",
-      ...fromCheck,
     };
-    const merged = { ...base } as Record<string, unknown>;
-    for (const [k, v] of Object.entries(saved)) {
-      if (v !== undefined && v !== null && v !== "") merged[k] = v;
+    if (check.goal !== "ausbildung") {
+      base.studyField = fieldOptions.find((o) => o.value === check.field)?.value;
+      if (check.gradeValue != null) {
+        base.grade = check.gradeSystem === "percentage"
+          ? `${check.gradeValue}%`
+          : `${check.gradeValue} out of ${check.gradeSystem === "cgpa5" ? 5 : 4}`;
+      }
+      if (check.englishTest && check.englishTest !== "none" && check.englishScore != null) {
+        base.english =
+          check.englishTest === "ielts"
+            ? `IELTS ${check.englishScore.toFixed(1)}`
+            : `${labelOf(englishTestOptions, check.englishTest)} ${check.englishScore}`;
+      }
+      if (check.germanLevel) {
+        base.germanKnown = check.germanLevel === "none" ? "no" : "yes";
+        if (check.germanLevel !== "none") {
+          base.germanDetail = labelOf(germanLevelOptions, check.germanLevel);
+        }
+      }
     }
-    merged.consent = false;
+    // A draft from an earlier season may hold a year that is no longer offered.
+    if (saved.intake && !arrivals.some((o) => o.value === saved.intake)) delete saved.intake;
+    const filled = Object.fromEntries(Object.entries(saved).filter(([, v]) => v != null && v !== ""));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from browser storage
-    setDraft(merged as Draft);
+    setDraft({ ...base, ...filled });
     setLoaded(true);
-  }, [checkHydrated, loaded, check, initialEmail, initialName, initialService]);
+  }, [arrivals, checkHydrated, loaded, check, initialEmail, initialName]);
 
   useEffect(() => {
     if (!loaded || reference) return;
     try {
-      const { consent: _c, ...rest } = draft;
-      void _c;
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(rest));
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
     } catch {
       /* ignore */
     }
   }, [draft, loaded, reference]);
 
-  const set = <K extends keyof ConsultationInput>(key: K, value: Draft[K]) => {
+  const set = <K extends keyof ConsultationInput>(key: K, value: ConsultationInput[K]) => {
     setDraft((d) => ({ ...d, [key]: value }));
-    setErrors((e) => {
-      if (!e[key as string]) return e;
-      const next = { ...e };
-      delete next[key as string];
-      return next;
-    });
-  };
-
-  const toggleIn = <K extends "services" | "fields" | "fundingSources">(
-    key: K,
-    value: string,
-    max?: number
-  ) => {
-    setDraft((d) => {
-      const current = (d[key] as string[] | undefined) ?? [];
-      const next = current.includes(value)
-        ? current.filter((v) => v !== value)
-        : max && current.length >= max
-          ? current
-          : [...current, value];
-      return { ...d, [key]: next };
-    });
     setErrors((e) => {
       if (!e[key]) return e;
       const next = { ...e };
@@ -263,50 +144,36 @@ export function ConsultationForm({
   const goTo = (next: number) => {
     setDirection(next >= step ? 1 : -1);
     setStep(next);
-    setMaxReached((m) => Math.max(m, next));
     requestAnimationFrame(() => {
       headingRef.current?.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
   };
 
   const validateStep = (key: StepKey): boolean => {
-    if (key === "review") return true;
-    const schema = stepSchemas[key];
-    const result = schema.safeParse(draft, { reportInput: true });
+    const result = stepSchemas[key].safeParse(draft);
     const errs: Record<string, string> = {};
     if (!result.success) {
       for (const issue of result.error.issues) {
         const path = String(issue.path[0] ?? "");
-        if (path && !errs[path]) errs[path] = friendlyMessage(issue);
+        if (path && !errs[path]) errs[path] = issue.message;
       }
     }
-    if (key === "academics" && draft.gradeValue != null) {
-      const max = draft.gradeSystem === "cgpa4" ? 4 : draft.gradeSystem === "cgpa5" ? 5 : 100;
-      if (draft.gradeValue > max) errs.gradeValue = `Grade can't be above ${max}.`;
-    }
     setErrors(errs);
-    if (Object.keys(errs).length) {
-      requestAnimationFrame(() => {
-        document.querySelector<HTMLElement>("[data-field-error]")?.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-        });
+    if (result.success) return true;
+    requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>("[data-field-error]")?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "center",
       });
-      return false;
-    }
-    return true;
-  };
-
-  const next = () => {
-    if (!validateStep(STEPS[step].key)) return;
-    goTo(step + 1);
+    });
+    return false;
   };
 
   const submit = async () => {
-    for (let i = 0; i < STEPS.length - 1; i++) {
+    for (let i = 0; i < STEPS.length; i++) {
       if (!validateStep(STEPS[i].key)) {
-        goTo(i);
+        if (i !== step) goTo(i);
         return;
       }
     }
@@ -329,7 +196,7 @@ export function ConsultationForm({
       } catch {
         /* ignore */
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     } catch {
       setSubmitError("Network error. Check your connection and try again.");
     } finally {
@@ -338,554 +205,336 @@ export function ConsultationForm({
   };
 
   if (reference) {
-    return <SuccessView reference={reference} name={draft.fullName ?? ""} channel={draft.contactChannel ?? "whatsapp"} />;
+    return <SuccessView reference={reference} name={draft.fullName ?? ""} />;
   }
 
   const current = STEPS[step];
-  const progress = Math.round(((step + 1) / STEPS.length) * 100);
+  const isFirst = step === 0;
+  const isLast = step === STEPS.length - 1;
+
+  const textField = (
+    key: "fullName" | "email" | "phone",
+    label: string,
+    input: Omit<React.ComponentProps<"input">, "value" | "onChange"> = {}
+  ) => {
+    return (
+      <Field id={`e-${key}`} label={label} required error={errors[key]}>
+        <Input
+          {...input}
+          id={`e-${key}`}
+          value={draft[key] ?? ""}
+          aria-invalid={errors[key] ? true : undefined}
+          aria-describedby={errors[key] ? `e-${key}-error` : undefined}
+          onChange={(e) => set(key, e.target.value)}
+          className="h-12 rounded-xl bg-white px-4 dark:bg-white transition-[border-color,box-shadow] hover:border-ink/30 focus-visible:border-ink/40 focus-visible:ring-primary/40"
+        />
+      </Field>
+    );
+  };
+
+  /** Pick from the list, or type an answer that isn't in it. */
+  const dropdown = (
+    key: "expectedResult" | "grade" | "degreeTitle" | "english" | "germanDetail" | "city",
+    label: string,
+    props: Pick<React.ComponentProps<typeof Combobox>, "options" | "groups" | "placeholder" | "searchPlaceholder"> & {
+      optional?: boolean;
+    }
+  ) => {
+    const { optional, ...list } = props;
+    return (
+      <Field id={`e-${key}`} label={label} required={!optional} error={errors[key]}>
+        <Combobox
+          {...list}
+          id={`e-${key}`}
+          allowCustom
+          value={draft[key]}
+          invalid={Boolean(errors[key])}
+          onChange={(v) => set(key, v)}
+          className="rounded-xl"
+        />
+      </Field>
+    );
+  };
+
+  const textArea = (key: "helpWith" | "notes", label: string, placeholder: string, optional = false) => (
+    <Field id={`e-${key}`} label={label} required={!optional} error={errors[key]}>
+      <textarea
+        id={`e-${key}`}
+        rows={5}
+        maxLength={1500}
+        value={draft[key] ?? ""}
+        placeholder={placeholder}
+        aria-invalid={errors[key] ? true : undefined}
+        aria-describedby={errors[key] ? `e-${key}-error` : undefined}
+        onChange={(e) => set(key, e.target.value)}
+        className="w-full rounded-xl border border-input bg-white px-4 py-3 text-base shadow-xs outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground hover:border-ink/30 focus-visible:border-ink/40 focus-visible:ring-[3px] focus-visible:ring-primary/40 aria-invalid:border-destructive md:text-sm"
+      />
+    </Field>
+  );
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-40 pt-6 md:px-6 md:pb-16 md:pt-10 lg:grid-cols-[280px_1fr] lg:gap-12">
-      {/* Sidebar — step list (desktop) */}
-      <aside className="hidden lg:block">
-        <div className="sticky top-28 space-y-6">
-          <div>
-            <p className="section-label">Consultation · Germany</p>
-            <p className="mt-2 text-sm text-muted-foreground">About 5 minutes · saved as you go</p>
-          </div>
-          <StepRail steps={STEPS} current={step} maxReached={maxReached} onSelect={goTo} />
-          <div className="overflow-hidden rounded-2xl bg-muted p-4 text-sm">
-            <p className="font-semibold">Why we ask</p>
-              <motion.p
-                key={current.key}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2 }}
-                className="mt-1 text-muted-foreground"
-              >
-                {current.why}
-              </motion.p>
-          </div>
-          <div className="flex items-start gap-2 text-xs text-muted-foreground">
-            <Lock className="mt-0.5 size-4 shrink-0" />
-            <span>
-              Your details stay private and are only used to answer this request. See our{" "}
-              <Link href="/privacy" className="underline">privacy policy</Link>.
-            </span>
-          </div>
-        </div>
-      </aside>
-
-      <section className="min-w-0">
-        {/* Progress (mobile + desktop) */}
-        <div className="mb-6">
-          <div className="flex items-center justify-between gap-3">
-            <p className="section-label lg:hidden">Consultation · Germany</p>
-            <p className="ml-auto font-mono text-xs text-muted-foreground">
-              Step {step + 1} of {STEPS.length} · {current.short}
-            </p>
-          </div>
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
-            <motion.div
-              className="h-full rounded-full bg-primary"
+    <div className="mx-auto min-h-[70vh] w-full max-w-[640px] px-4 pb-32 pt-10 md:pb-24 md:pt-16">
+      <div
+        role="progressbar"
+        aria-label="Evaluation progress"
+        aria-valuemin={1}
+        aria-valuemax={STEPS.length}
+        aria-valuenow={step + 1}
+        aria-valuetext={`Step ${step + 1} of ${STEPS.length}`}
+        className="flex gap-1.5 sm:gap-2.5"
+      >
+        {STEPS.map((s, i) => (
+          <span key={s.key} className="h-1 flex-1 overflow-hidden rounded-full bg-border">
+            <motion.span
+              className="block h-full origin-left rounded-full bg-ink"
               initial={false}
-              animate={{ width: `${progress}%` }}
-              transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 140, damping: 22 }}
+              animate={{ scaleX: i <= step ? 1 : 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
             />
+          </span>
+        ))}
+      </div>
+
+      {!loaded ? (
+        <p className="mt-12 text-sm text-muted-foreground">Loading…</p>
+      ) : (
+        <form
+          noValidate
+          className="mt-10 md:mt-14"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (submitting) return;
+            if (isLast) void submit();
+            else if (validateStep(current.key)) goTo(step + 1);
+          }}
+        >
+          {/* Honeypot */}
+          <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <label>
+              Website
+              <input tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+            </label>
           </div>
-        </div>
 
           <motion.div
-            key={`head-${current.key}`}
+            key={current.key}
             custom={direction}
             variants={slide}
             initial="enter"
             animate="center"
-            transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: reduceMotion ? 0 : 0.26, ease: [0.22, 1, 0.36, 1] }}
+            className="space-y-8"
           >
-            <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-extrabold tracking-[-0.03em] outline-none md:text-3xl">
-              {current.title}
-            </h1>
-            <p className="mt-2 text-sm text-muted-foreground md:text-base">{current.subtitle}</p>
-          </motion.div>
-
-        {!loaded ? (
-          <p className="mt-8 text-sm text-muted-foreground">Loading…</p>
-        ) : (
-          <form
-            className="mt-8 space-y-8"
-            noValidate
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (current.key === "review") void submit();
-              else next();
-            }}
-          >
-            {/* Honeypot */}
-            <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-              <label>
-                Website
-                <input tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
-              </label>
+            <div className={isFirst ? undefined : "sr-only"}>
+              <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-extrabold tracking-[-0.03em] outline-none md:text-3xl">
+                {isFirst ? "Get your free Master's evaluation" : `${current.label}, step ${step + 1} of ${STEPS.length}`}
+              </h1>
+              {isFirst ? (
+                <p className="mt-2 text-muted-foreground">
+                  Please fill this short form. We will WhatsApp you within 24 hours.
+                </p>
+              ) : null}
             </div>
 
-            <motion.div
-              key={current.key}
-              custom={direction}
-              variants={slide}
-              initial="enter"
-              animate="center"
-              transition={{ duration: reduceMotion ? 0 : 0.26, ease: [0.22, 1, 0.36, 1], delay: reduceMotion ? 0 : 0.03 }}
-              className="space-y-8"
-            >
-            {current.key === "service" ? (
+            {current.key === "goal" ? (
               <>
-                <Field label="I need help with" hint="Choose one or more" error={errors.services}>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {serviceOptions.map((o) => (
-                      <ChoiceCard
-                        key={o.value}
-                        multi
-                        label={o.label}
-                        description={o.description}
-                        selected={draft.services?.includes(o.value) ?? false}
-                        onSelect={() => toggleIn("services", o.value)}
-                      />
-                    ))}
-                  </div>
-                </Field>
-                <Field label="Target intake" hint="Winter semester starts October, summer starts April" error={errors.intake}>
-                  <Chips options={intakes} value={draft.intake} onChange={(v) => set("intake", v)} />
-                </Field>
+                <Choices name="studyField" label="What do you want to study in your Master's?" options={fieldOptions} value={draft.studyField} error={errors.studyField} onChange={(v) => set("studyField", v)} columns />
+                <Choices name="intake" label="When do you want to land in Germany?" options={arrivals} value={draft.intake} error={errors.intake} onChange={(v) => set("intake", v)} />
+              </>
+            ) : null}
+
+            {current.key === "degree" ? (
+              <>
+                <Choices name="degreeCompleted" label="Have you already completed your degree?" options={yesNoOptions} value={draft.degreeCompleted} error={errors.degreeCompleted} onChange={(v) => set("degreeCompleted", v)} />
+                {draft.degreeCompleted === "no"
+                  ? dropdown("expectedResult", "When do you expect your result?", { optional: true, options: months, placeholder: "Choose a month or type it", searchPlaceholder: "Type a month, e.g. June 2027" })
+                  : null}
+                {dropdown("grade", "What's your percentage or CGPA?", { groups: gradeGroups, placeholder: "Choose or type, e.g. 3.12", searchPlaceholder: "Type your exact grade, e.g. 3.12 or 72%" })}
+                {dropdown("degreeTitle", "What's your degree name?", { groups: degreeGroups, placeholder: "Choose or type your degree", searchPlaceholder: "Search degrees, e.g. software" })}
+              </>
+            ) : null}
+
+            {current.key === "languages" ? (
+              <>
+                {dropdown("english", "What's your English test score (or are you applying without IELTS)?", { groups: englishGroups, placeholder: "IELTS, PTE, TOEFL, Duolingo, MOI…", searchPlaceholder: "Search, or type e.g. Duolingo 115" })}
+                {draft.english === MOI_OPTION ? (
+                  <p className="rounded-xl bg-muted px-4 py-3 text-sm">
+                    An MOI (Medium of Instruction) letter from your university says your degree was taught in English.
+                    Some German universities accept it instead of IELTS. We will check which ones fit you.
+                  </p>
+                ) : null}
+                <Choices name="germanKnown" label="Do you have any German language proficiency?" options={yesNoOptions} value={draft.germanKnown} error={errors.germanKnown} onChange={(v) => set("germanKnown", v)} />
+                {draft.germanKnown === "yes"
+                  ? dropdown("germanDetail", "What's your German level and certificate?", { groups: germanGroups, placeholder: "Goethe, telc, ÖSD, TestDaF…", searchPlaceholder: "Search, e.g. Goethe B1" })
+                  : null}
+              </>
+            ) : null}
+
+            {current.key === "help" ? (
+              <>
+                <Choices name="stage" label="What stage of the application process are you at?" options={stageOptions} value={draft.stage} error={errors.stage} onChange={(v) => set("stage", v)} />
+                {textArea("helpWith", "What do you need help with?", "Example: I want your team to handle my whole case.")}
+              </>
+            ) : null}
+
+            {current.key === "ready" ? (
+              <>
+                <p className="rounded-xl bg-muted px-4 py-3 text-sm">
+                  Your evaluation is free. Any paid package and its fee are confirmed with you before work starts.
+                </p>
+                <Choices name="readiness" label="Are you ready to proceed?" options={readinessOptions} value={draft.readiness} error={errors.readiness} onChange={(v) => set("readiness", v)} />
               </>
             ) : null}
 
             {current.key === "about" ? (
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field label="Full name" required error={errors.fullName} htmlFor="c-name" className="sm:col-span-2">
-                  <TextInput id="c-name" autoComplete="name" value={draft.fullName ?? ""} onChange={(v) => set("fullName", v)} placeholder="As on your passport" invalid={!!errors.fullName} />
-                </Field>
-                <Field label="Email" required error={errors.email} htmlFor="c-email">
-                  <TextInput id="c-email" type="email" autoComplete="email" value={draft.email ?? ""} onChange={(v) => set("email", v)} placeholder="you@example.com" invalid={!!errors.email} />
-                </Field>
-                <Field label="WhatsApp number" required error={errors.phone} htmlFor="c-phone">
-                  <TextInput id="c-phone" type="tel" inputMode="tel" autoComplete="tel" value={draft.phone ?? ""} onChange={(v) => set("phone", v)} placeholder="+92 300 1234567" invalid={!!errors.phone} />
-                </Field>
-                <Field label="Current city" required error={errors.city} htmlFor="c-city">
-                  <Combobox id="c-city" value={draft.city} onChange={(v) => set("city", v)} options={cityOptions} allowCustom placeholder="Choose your city" searchPlaceholder="Search cities…" invalid={!!errors.city} />
-                </Field>
-                <Field label="Year of birth" hint="Optional — some scholarships have age limits" error={errors.birthYear} htmlFor="c-birth">
-                  <Combobox id="c-birth" value={draft.birthYear != null ? String(draft.birthYear) : null} onChange={(v) => set("birthYear", numOrNull(v))} options={birthYears} placeholder="Choose year" searchPlaceholder="Type a year…" invalid={!!errors.birthYear} />
-                </Field>
-              </div>
-            ) : null}
-
-            {current.key === "academics" ? (
               <>
-                <Field label="Highest qualification" required error={errors.qualification}>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {qualificationOptions.map((o) => (
-                      <ChoiceCard key={o.value} label={o.label} selected={draft.qualification === o.value} onSelect={() => set("qualification", o.value)} />
-                    ))}
-                  </div>
-                  {draft.qualification === "ba_bsc_2year" ? (
-                    <p className="mt-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
-                      Most German master&apos;s programmes expect 16 years of education. A consultant will check which routes are open to you.
-                    </p>
-                  ) : null}
-                </Field>
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="Degree" required error={errors.degreeTitle} htmlFor="c-degree">
-                    <Combobox id="c-degree" value={draft.degreeTitle} onChange={(v) => set("degreeTitle", v)} groups={degreeGroups} allowCustom placeholder="Choose your degree" searchPlaceholder="Search degrees, e.g. software…" invalid={!!errors.degreeTitle} />
-                  </Field>
-                  <Field label="University" required error={errors.university} htmlFor="c-uni">
-                    <Combobox id="c-uni" value={draft.university} onChange={(v) => set("university", v)} groups={universityGroups} allowCustom placeholder="Choose your university" searchPlaceholder="Search universities, e.g. NUST…" invalid={!!errors.university} />
-                  </Field>
-                </div>
-                <Field label="Degree status" required error={errors.degreeStatus}>
-                  <Chips options={degreeStatusOptions} value={draft.degreeStatus} onChange={(v) => set("degreeStatus", v)} />
-                </Field>
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label={draft.degreeStatus === "completed" ? "Graduation year" : "Expected graduation year"} required error={errors.graduationYear} htmlFor="c-grad">
-                    <Combobox id="c-grad" value={draft.graduationYear != null ? String(draft.graduationYear) : null} onChange={(v) => set("graduationYear", numOrNull(v))} options={graduationYears} placeholder="Choose year" searchPlaceholder="Type a year…" invalid={!!errors.graduationYear} />
-                  </Field>
-                  <div />
-                </div>
-                <Field label="Grade" required error={errors.gradeSystem ?? errors.gradeValue}>
-                  <Chips options={gradeSystemOptions} value={draft.gradeSystem} onChange={(v) => set("gradeSystem", v)} />
-                  <div className="mt-3 max-w-[200px]">
-                    <TextInput
-                      aria-label="Grade value"
-                      inputMode="decimal"
-                      value={draft.gradeValue != null ? String(draft.gradeValue) : ""}
-                      onChange={(v) => set("gradeValue", numOrNull(v))}
-                      placeholder={draft.gradeSystem === "percentage" ? "e.g. 72" : "e.g. 3.1"}
-                      invalid={!!errors.gradeValue}
-                    />
-                  </div>
-                </Field>
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="Failed / repeated courses" required error={errors.backlogs}>
-                    <Chips options={backlogOptions} value={draft.backlogs} onChange={(v) => set("backlogs", v)} />
-                  </Field>
-                  <Field label="HEC degree attestation" required error={errors.hecAttestation}>
-                    <Chips options={hecOptions} value={draft.hecAttestation} onChange={(v) => set("hecAttestation", v)} />
-                  </Field>
-                </div>
+                {textField("fullName", "What's your name?", { autoComplete: "name" })}
+                {textField("email", "What's your email?", { type: "email", autoComplete: "email" })}
               </>
             ) : null}
 
-            {current.key === "tests" ? (
+            {current.key === "reach" ? (
               <>
-                <Field label="English proficiency" required error={errors.englishTest ?? errors.englishScore}>
-                  <Chips options={englishTestOptions} value={draft.englishTest} onChange={(v) => { set("englishTest", v); if (!["ielts", "toefl", "pte", "duolingo"].includes(v)) set("englishScore", null); }} />
-                  {draft.englishTest && ["ielts", "toefl", "pte", "duolingo"].includes(draft.englishTest) ? (
-                    <div className="mt-3 max-w-[220px]">
-                      {draft.englishTest === "ielts" ? (
-                        <Combobox aria-label="IELTS overall band" value={draft.englishScore != null ? draft.englishScore.toFixed(1) : null} onChange={(v) => set("englishScore", numOrNull(v))} options={ieltsBands} searchable={false} placeholder="Overall band" />
-                      ) : (
-                        <TextInput aria-label="English score" inputMode="decimal" value={draft.englishScore != null ? String(draft.englishScore) : ""} onChange={(v) => set("englishScore", numOrNull(v))} placeholder={draft.englishTest === "toefl" ? "Total, e.g. 90" : draft.englishTest === "pte" ? "Overall, e.g. 65" : "Overall, e.g. 115"} />
-                      )}
-                    </div>
-                  ) : null}
-                </Field>
-                <Field label="German level" required error={errors.germanLevel}>
-                  <Chips options={germanLevelOptions} value={draft.germanLevel} onChange={(v) => set("germanLevel", v)} />
-                </Field>
-                <Field label="GRE / GMAT" hint="Some business and engineering programmes ask for it" required error={errors.gmatGre}>
-                  <Chips options={gmatGreOptions} value={draft.gmatGre} onChange={(v) => { set("gmatGre", v); if (v !== "gre" && v !== "gmat") set("gmatGreScore", null); }} />
-                  {draft.gmatGre === "gre" || draft.gmatGre === "gmat" ? (
-                    <div className="mt-3 max-w-[200px]">
-                      <TextInput aria-label="GRE or GMAT score" inputMode="numeric" value={draft.gmatGreScore != null ? String(draft.gmatGreScore) : ""} onChange={(v) => set("gmatGreScore", numOrNull(v))} placeholder="Total score" />
-                    </div>
-                  ) : null}
-                </Field>
-                <Field label="Full-time work experience" required error={errors.workExperience}>
-                  <Chips options={workExperienceOptions} value={draft.workExperience} onChange={(v) => set("workExperience", v)} />
-                </Field>
-                {draft.workExperience && draft.workExperience !== "none" ? (
-                  <Field label="Current or last role" hint="Optional" htmlFor="c-role">
-                    <TextInput id="c-role" value={draft.workRole ?? ""} onChange={(v) => set("workRole", v)} placeholder="e.g. Software Engineer at Systems Ltd" />
-                  </Field>
-                ) : null}
+                {textField("phone", "What's your WhatsApp number?", { type: "tel", inputMode: "tel", autoComplete: "tel", placeholder: "+92 300 1234567" })}
+                {dropdown("city", "What's your current city and country?", { options: cityOptions, placeholder: "Choose or type your city", searchPlaceholder: "Search, or type e.g. Dubai, UAE" })}
               </>
             ) : null}
 
-            {current.key === "plan" ? (
+            {current.key === "extra" ? (
               <>
-                <Field label="Fields you want to study" hint="Up to three" required error={errors.fields}>
-                  <div className="flex flex-wrap gap-2">
-                    {fieldOptions.map((o) => (
-                      <Chip key={o.value} label={o.label} selected={draft.fields?.includes(o.value) ?? false} onClick={() => toggleIn("fields", o.value, 3)} />
-                    ))}
-                  </div>
-                </Field>
-                <Field label="Programmes or universities in mind" hint="Optional" htmlFor="c-progs">
-                  <textarea id="c-progs" rows={2} maxLength={400} value={draft.targetProgrammes ?? ""} onChange={(e) => set("targetProgrammes", e.target.value)} placeholder="e.g. MSc Data Science at TU Dortmund, RWTH Aachen" className={textareaCls} />
-                </Field>
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="Teaching language" required error={errors.teachingLanguage}>
-                    <Chips options={teachingLanguageOptions} value={draft.teachingLanguage} onChange={(v) => set("teachingLanguage", v)} />
-                  </Field>
-                  <Field label="University type" required error={errors.universityType}>
-                    <Chips options={universityTypeOptions} value={draft.universityType} onChange={(v) => set("universityType", v)} />
-                  </Field>
-                </div>
-                <Field label="Funding" hint="Germany requires proof of funds (blocked account) for the visa" required error={errors.funding}>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {fundingOptions.map((o) => (
-                      <ChoiceCard key={o.value} label={o.label} selected={draft.funding === o.value} onSelect={() => set("funding", o.value)} />
-                    ))}
-                  </div>
-                </Field>
-                <Field label="Where will the money come from?" hint="Optional · pick any">
-                  <div className="flex flex-wrap gap-2">
-                    {fundingSourceOptions.map((o) => (
-                      <Chip key={o.value} label={o.label} selected={draft.fundingSources?.includes(o.value) ?? false} onClick={() => toggleIn("fundingSources", o.value)} />
-                    ))}
-                  </div>
-                </Field>
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="Passport" required error={errors.passport}>
-                    <Chips options={passportOptions} value={draft.passport} onChange={(v) => set("passport", v)} />
-                  </Field>
-                  <Field label="Any previous visa refusal?" required error={errors.visaRefusal}>
-                    <Chips options={refusalOptions} value={draft.visaRefusal} onChange={(v) => set("visaRefusal", v)} />
-                  </Field>
-                </div>
-                <Field label="Where are you in the process?" required error={errors.applicationStage}>
-                  <Chips options={applicationStageOptions} value={draft.applicationStage} onChange={(v) => set("applicationStage", v)} />
-                </Field>
+                {textArea("notes", "Any additional information you would like to tell us?", "Feel free to share any details about your overall profile", true)}
+                <p className="text-sm text-muted-foreground">
+                  By sending this form you agree that Parwaaz may contact you about it on WhatsApp, phone or email. See our{" "}
+                  <Link href="/privacy" className="font-medium text-forest underline underline-offset-4">privacy policy</Link>.
+                </p>
               </>
             ) : null}
 
-            {current.key === "contact" ? (
-              <>
-                <Field label="Preferred channel" required error={errors.contactChannel}>
-                  <Chips options={contactChannelOptions} value={draft.contactChannel} onChange={(v) => set("contactChannel", v)} />
-                </Field>
-                <Field label="Best time to reach you (Pakistan time)" required error={errors.contactTime}>
-                  <Chips options={contactTimeOptions} value={draft.contactTime} onChange={(v) => set("contactTime", v)} />
-                </Field>
-                <Field label="Anything else we should know?" hint="Optional" htmlFor="c-notes">
-                  <textarea id="c-notes" rows={4} maxLength={1500} value={draft.notes ?? ""} onChange={(e) => set("notes", e.target.value)} placeholder="Questions, deadlines, special circumstances…" className={textareaCls} />
-                </Field>
-                <Field label="How did you hear about us?" hint="Optional">
-                  <Chips options={referralOptions} value={draft.referral || undefined} onChange={(v) => set("referral", v)} />
-                </Field>
-                <div data-field-error={errors.consent ? "" : undefined}>
-                  <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-white p-4 shadow-card">
-                    <input
-                      type="checkbox"
-                      checked={draft.consent === true}
-                      onChange={(e) => set("consent", e.target.checked as true)}
-                      className="mt-1 size-4 accent-[var(--ink)]"
-                    />
-                    <span className="text-sm">
-                      Parwaaz may contact me about this request on WhatsApp, phone or email. I understand the profile evaluation is free, and any paid package and its fee are confirmed before work starts.
-                    </span>
-                  </label>
-                  {errors.consent ? <p className="mt-2 text-sm text-destructive">{errors.consent}</p> : null}
-                </div>
-              </>
+            {submitError ? (
+              <p role="alert" className="rounded-xl bg-error-soft p-3 text-sm text-destructive">{submitError}</p>
             ) : null}
+          </motion.div>
 
-            {current.key === "review" ? (
-              <div className="space-y-4">
-                {summarySections(draft as Partial<ConsultationInput>).map((section, i) => (
-                  <div key={section.title} className="rounded-2xl bg-white p-5 shadow-card">
-                    <div className="flex items-center justify-between gap-3">
-                      <h2 className="font-extrabold">{section.title}</h2>
-                      <button type="button" onClick={() => goTo(i)} className="inline-flex items-center gap-1 text-sm font-medium text-forest hover:underline">
-                        <PencilSimple className="size-4" /> Edit
-                      </button>
-                    </div>
-                    <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[180px_1fr]">
-                      {section.rows.map(([k, v]) => (
-                        <div key={k} className="contents">
-                          <dt className="text-muted-foreground">{k}</dt>
-                          <dd className="break-words font-medium">{v}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                ))}
-                {submitError ? (
-                  <p className="rounded-xl bg-destructive/10 p-3 text-sm text-destructive">{submitError}</p>
-                ) : null}
-              </div>
-            ) : null}
-            </motion.div>
-
-            <div className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 border-t border-muted bg-background/95 px-4 py-3 backdrop-blur md:static md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
-              <div className="mx-auto flex max-w-6xl items-center gap-3">
-                {step > 0 ? (
-                  <Button type="button" variant="outline" onClick={() => goTo(step - 1)}>
-                    <ArrowLeft /> Back
-                  </Button>
-                ) : null}
-                <Button type="submit" className="group ml-auto pr-2" disabled={submitting}>
-                  {current.key === "review" ? (submitting ? "Sending…" : "Send request") : "Continue"}
-                  <span className="grid size-7 place-items-center rounded-full bg-ink text-primary transition-transform duration-200 group-hover:translate-x-0.5 group-active:scale-90">
-                    {submitting ? (
-                      <span className="size-3.5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-                    ) : (
-                      <ArrowRight weight="bold" className="size-3.5" />
-                    )}
-                  </span>
-                </Button>
-              </div>
-            </div>
-          </form>
-        )}
-
-        <p className="mt-6 flex items-center gap-2 text-xs text-muted-foreground lg:hidden">
-          <Clock className="size-4" /> About 5 minutes · your answers are saved on this device
-        </p>
-      </section>
+          <div className="mt-10 flex flex-col items-center gap-3">
+            <Button type="submit" size="lg" className="group min-w-48" disabled={submitting}>
+              {isLast ? (submitting ? "Sending…" : "Send my request") : isFirst ? "Get started" : "Continue"}
+              {submitting ? (
+                <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-ink border-t-transparent" />
+              ) : (
+                <ArrowRight aria-hidden weight="bold" className="transition-transform duration-200 group-hover:translate-x-0.5" />
+              )}
+            </Button>
+            {isFirst ? null : (
+              <Button type="button" variant="ghost" size="sm" disabled={submitting} onClick={() => goTo(step - 1)}>
+                <ArrowLeft aria-hidden className="size-4" /> Back
+              </Button>
+            )}
+          </div>
+        </form>
+      )}
     </div>
   );
 }
 
-function friendlyMessage(issue: { code: string; message: string; input?: unknown }) {
-  const missing = issue.input === undefined || issue.input === null || issue.input === "";
-  if ((issue.code === "invalid_type" || issue.code === "invalid_value") && issue.message.startsWith("Invalid")) {
-    return missing ? "Please answer this." : issue.code === "invalid_type" ? "Enter a number." : "Please choose an option.";
-  }
-  return issue.message;
+function RequiredMark() {
+  return <span aria-hidden className="text-destructive"> *</span>;
 }
 
-const textareaCls =
-  "w-full rounded-2xl border border-input bg-white px-4 py-3 text-base shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm";
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return <p id={id} role="alert" className="text-sm text-destructive">{message}</p>;
+}
 
 function Field({
+  id,
   label,
-  hint,
   required,
   error,
-  htmlFor,
-  className,
   children,
 }: {
+  id: string;
   label: string;
-  hint?: string;
   required?: boolean;
   error?: string;
-  htmlFor?: string;
-  className?: string;
   children: ReactNode;
 }) {
-  const Label = htmlFor ? "label" : "p";
   return (
-    <div className={cn("space-y-2", className)} data-field-error={error ? "" : undefined}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <Label {...(htmlFor ? { htmlFor } : {})} className="text-sm font-semibold">
-          {label}
-          {required ? <span className="text-destructive"> *</span> : null}
-        </Label>
-        {hint ? <span className="text-xs text-muted-foreground">{hint}</span> : null}
-      </div>
+    <div className="space-y-2.5" data-field-error={error ? "" : undefined}>
+      <label htmlFor={id} className="block font-bold">
+        {label}
+        {required ? <RequiredMark /> : <span className="font-normal text-muted-foreground"> (optional)</span>}
+      </label>
       {children}
-      {error ? (
-        <motion.p
-          key={error}
-          role="alert"
-          initial={{ opacity: 0, x: 0 }}
-          animate={{ opacity: 1, x: [0, -6, 6, -3, 3, 0] }}
-          transition={{ duration: 0.35 }}
-          className="text-sm text-destructive"
-        >
-          {error}
-        </motion.p>
-      ) : null}
+      <FieldError id={`${id}-error`} message={error} />
     </div>
   );
 }
 
-function TextInput({
-  value,
-  onChange,
-  invalid,
-  ...props
-}: Omit<React.ComponentProps<"input">, "onChange" | "value"> & {
-  value: string;
-  onChange: (v: string) => void;
-  invalid?: boolean;
-}) {
-  return (
-    <Input
-      {...props}
-      value={value}
-      aria-invalid={invalid || undefined}
-      onChange={(e) => onChange(e.target.value)}
-      className="h-12 rounded-2xl bg-white transition-[border-color,box-shadow] hover:border-ink/30 focus-visible:border-ink/40 focus-visible:ring-primary/40"
-    />
-  );
-}
-
-const popIn = { type: "spring" as const, stiffness: 600, damping: 24 };
-
-function Chip({ label, selected, onClick }: { label: string; selected: boolean; onClick: () => void }) {
-  return (
-    <motion.button
-      type="button"
-      aria-pressed={selected}
-      onClick={onClick}
-      whileHover={{ y: -1 }}
-      whileTap={{ scale: 0.94 }}
-      transition={{ type: "spring", stiffness: 500, damping: 30 }}
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200",
-        "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring",
-        selected ? "bg-ink text-primary" : "bg-white text-foreground shadow-card hover:bg-muted"
-      )}
-    >
-      <motion.span
-        aria-hidden
-        initial={false}
-        animate={selected ? { width: 14, opacity: 1, scale: 1 } : { width: 0, opacity: 0, scale: 0 }}
-        transition={popIn}
-        className="inline-flex overflow-hidden"
-        style={{ marginRight: selected ? 0 : -6 }}
-      >
-        <Check weight="bold" className="size-3.5 shrink-0" />
-      </motion.span>
-      {label}
-    </motion.button>
-  );
-}
-
-function Chips<V extends string>({
+/** Full-width stacked answers with a letter badge; native radios keep arrow keys working. */
+function Choices<V extends string>({
+  name,
+  label,
   options,
   value,
+  error,
   onChange,
+  columns,
 }: {
-  options: readonly { value: V; label: string }[];
-  value: V | null | undefined;
-  onChange: (v: V) => void;
-}) {
-  return (
-    <div className="flex flex-wrap gap-2" role="radiogroup">
-      {options.map((o) => (
-        <Chip key={o.value} label={o.label} selected={value === o.value} onClick={() => onChange(o.value)} />
-      ))}
-    </div>
-  );
-}
-
-function ChoiceCard({
-  label,
-  description,
-  selected,
-  multi,
-  onSelect,
-}: {
+  name: string;
   label: string;
-  description?: string;
-  selected: boolean;
-  multi?: boolean;
-  onSelect: () => void;
+  options: readonly { value: V; label: string }[];
+  value: V | undefined;
+  error?: string;
+  onChange: (v: V) => void;
+  /** Two columns from `sm` up, for long lists. */
+  columns?: boolean;
 }) {
   return (
-    <motion.button
-      type="button"
-      onClick={onSelect}
-      aria-pressed={selected}
-      whileHover={{ y: -2 }}
-      whileTap={{ scale: 0.98 }}
-      transition={{ type: "spring", stiffness: 420, damping: 28 }}
-      className={cn(
-        "flex w-full items-start gap-3 rounded-2xl bg-white p-4 text-left shadow-card transition-shadow duration-200",
-        "hover:shadow-card-hover",
-        "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2",
-        selected && "bg-primary/10 shadow-[inset_0_0_0_2px_var(--ink)]"
-      )}
-    >
-      <span
-        className={cn(
-          "mt-0.5 grid size-6 shrink-0 place-items-center border-2 border-border transition-colors duration-200",
-          multi ? "rounded-md" : "rounded-full",
-          selected && "border-ink bg-primary"
-        )}
-      >
-        <motion.span
-          aria-hidden
-          initial={false}
-          animate={selected ? { scale: 1, rotate: 0, opacity: 1 } : { scale: 0, rotate: -30, opacity: 0 }}
-          transition={popIn}
-        >
-          <Check weight="bold" className="size-3.5" />
-        </motion.span>
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block font-semibold">{label}</span>
-        {description ? <span className="mt-0.5 block text-sm text-muted-foreground">{description}</span> : null}
-      </span>
-    </motion.button>
+    <fieldset aria-describedby={error ? `${name}-error` : undefined} data-field-error={error ? "" : undefined}>
+      <legend className="font-bold">
+        {label}
+        <RequiredMark />
+      </legend>
+      <div className={cn("mt-2.5 grid gap-2.5", columns && "sm:grid-cols-2")}>
+        {options.map((o, i) => {
+          const selected = value === o.value;
+          return (
+            <label
+              key={o.value}
+              className={cn(
+                "relative flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-border bg-white px-3 py-2.5 shadow-xs transition-[border-color,background-color,box-shadow] duration-200 hover:border-ink/30",
+                "has-focus-visible:ring-[3px] has-focus-visible:ring-ring has-focus-visible:ring-offset-2",
+                selected && "border-ink bg-primary/15 shadow-[inset_0_0_0_1px_var(--ink)] hover:border-ink"
+              )}
+            >
+              <input
+                type="radio"
+                name={name}
+                value={o.value}
+                checked={selected}
+                onChange={() => onChange(o.value)}
+                className="sr-only"
+              />
+              <span
+                aria-hidden
+                className={cn(
+                  "grid size-6 shrink-0 place-items-center rounded-md text-xs font-bold transition-colors duration-200",
+                  selected ? "bg-primary text-ink" : "bg-ink text-white"
+                )}
+              >
+                {String.fromCharCode(65 + i)}
+              </span>
+              <span className={cn("text-[15px]", selected && "font-semibold")}>{o.label}</span>
+            </label>
+          );
+        })}
+      </div>
+      {error ? <div className="mt-2.5"><FieldError id={`${name}-error`} message={error} /></div> : null}
+    </fieldset>
   );
 }
 
-export function SuccessView({ reference, name, channel }: { reference: string; name: string; channel: string }) {
+export function SuccessView({ reference, name }: { reference: string; name: string }) {
   const first = name.split(" ")[0] || "there";
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 md:py-20">
@@ -897,8 +546,8 @@ export function SuccessView({ reference, name, channel }: { reference: string; n
       <p className="relative mt-6 text-xs font-bold uppercase tracking-[0.14em] text-forest">Evaluation submitted</p>
       <h1 id="evaluation-success-title" className="relative mt-3 text-3xl font-extrabold tracking-[-0.03em] md:text-4xl">Thank you, {first}!</h1>
       <p className="relative mx-auto mt-4 max-w-lg leading-relaxed text-muted-foreground">
-        Thank you so much for completing your evaluation with us. Our team will review your profile and contact you by{" "}
-        {channel === "call" ? "a phone call" : channel === "email" ? "email" : "WhatsApp"} within 1 business day.
+        Thank you so much for completing your evaluation with us. Our team will review your profile and
+        message you on WhatsApp within 24 hours.
       </p>
       <div className="relative mx-auto mt-8 max-w-sm rounded-2xl border border-forest/10 bg-[#f5f8f1] p-5">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Your reference</p>
@@ -906,10 +555,10 @@ export function SuccessView({ reference, name, channel }: { reference: string; n
         <p className="mt-2 text-xs text-muted-foreground">Quote this when you message us.</p>
       </div>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        {whatsappLink(`Hi! I just requested a consultation on Parwaaz. My reference is ${reference}.`) ? (
+        {whatsappLink(`Hi! I just requested a free evaluation on Parwaaz. My reference is ${reference}.`) ? (
           <Button asChild size="lg" variant="whatsapp">
             <a
-              href={whatsappLink(`Hi! I just requested a consultation on Parwaaz. My reference is ${reference}.`)!}
+              href={whatsappLink(`Hi! I just requested a free evaluation on Parwaaz. My reference is ${reference}.`)!}
               target="_blank"
               rel="noopener noreferrer"
             >
