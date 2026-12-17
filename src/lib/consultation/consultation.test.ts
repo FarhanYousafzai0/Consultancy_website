@@ -6,7 +6,7 @@ import {
   stepSchemas,
   type LegacyConsultationAnswers,
 } from "./schema";
-import { cityOptions, degreeGroups, englishGroups, germanGroups, gradeGroups, MOI_OPTION, resultMonths } from "./lists";
+import { cityOptions, degreeGroups, englishGroups, germanGroups, MOI_OPTION, resultMonths } from "./lists";
 import { sheetRow } from "./sheet";
 import { intakeLabel, summarySections } from "./summary";
 
@@ -21,6 +21,7 @@ const valid = {
   stage: "preparing",
   helpWith: "I want your team to handle my whole case.",
   readiness: "ready",
+  oneOnOne: "no",
   fullName: "Test Student",
   email: "test.student@example.test",
   phone: "+92 300 0000000",
@@ -31,12 +32,11 @@ describe("evaluation schema", () => {
   it("accepts a complete request and always saves it as a master's", () => {
     const parsed = consultationSchema.parse(valid);
     assert.equal(parsed.degreeLevel, "master");
-    assert.equal(parsed.notes, "");
     assert.equal(parsed.expectedResult, "");
     assert.equal(consultationSchema.safeParse({ ...valid, degreeLevel: "bachelor" }).success, false);
   });
 
-  it("requires every field except notes and the follow-ups", () => {
+  it("requires every field except the follow-ups", () => {
     for (const key of Object.keys(valid)) {
       const rest: Record<string, unknown> = { ...valid };
       delete rest[key];
@@ -144,6 +144,7 @@ describe("google sheet row", () => {
     assert.match(row["Submitted (Pakistan time)"], /18 Dec 2026.*01:30/);
     assert.equal(row["Land in Germany"], "In 2027");
     assert.equal(row["German"], "A2");
+    assert.equal(row["Wants 1-1 consultation with Haseeb"], "No");
     assert.equal(Object.keys(row).length, 18);
   });
 });
@@ -151,7 +152,6 @@ describe("google sheet row", () => {
 describe("dropdown suggestions", () => {
   it("are unique and pass validation", () => {
     const cases: [string, string[]][] = [
-      ["grade", gradeGroups.flatMap((g) => g.options)],
       ["degreeTitle", degreeGroups.flatMap((g) => g.options)],
       ["english", englishGroups.flatMap((g) => g.options)],
       ["germanDetail", germanGroups.flatMap((g) => g.options)],
@@ -164,6 +164,6 @@ describe("dropdown suggestions", () => {
         assert.equal(consultationSchema.safeParse({ ...valid, [key]: o }).success, true, `${key}: ${o}`);
       }
     }
-    assert.ok(cases[2][1].includes(MOI_OPTION));
+    assert.ok(cases.find(([key]) => key === "english")?.[1].includes(MOI_OPTION));
   });
 });

@@ -37,7 +37,7 @@ export function sheetRow(record: ConsultationRecord): [string, string][] {
     ["Application stage", labelOf(stageOptions, a.stage)],
     ["Needs help with", a.helpWith],
     ["Ready to proceed", labelOf(readinessOptions, a.readiness)],
-    ["Additional information", a.notes],
+    ["Wants 1-1 consultation with Haseeb", a.oneOnOne === "yes" ? "Yes" : "No"],
   ];
 }
 

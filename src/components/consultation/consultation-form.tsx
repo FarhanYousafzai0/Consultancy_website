@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, GraduationCap } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, Check, CaretDown, GraduationCap } from "@phosphor-icons/react";
 import { cn } from "cn";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
@@ -10,12 +10,14 @@ import { Combobox } from "@/components/ui/combobox";
 import { Input } from "@/components/ui/input";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { useEligibilityHydrated, useEligibilityStore } from "@/lib/eligibility";
+import { whatsappLink } from "@/lib/site";
 import {
   arrivalOptions,
   englishTestOptions,
   fieldOptions,
   germanLevelOptions,
   labelOf,
+  oneOnOneOptions,
   readinessOptions,
   stageOptions,
   stepSchemas,
@@ -27,11 +29,9 @@ import {
   degreeGroups,
   englishGroups,
   germanGroups,
-  gradeGroups,
   MOI_OPTION,
   resultMonths,
 } from "@/lib/consultation/lists";
-import { whatsappLink } from "@/lib/site";
 
 type Draft = Partial<ConsultationInput>;
 type StepKey = keyof typeof stepSchemas;
@@ -46,7 +46,6 @@ const STEPS: readonly { key: StepKey; label: string }[] = [
   { key: "ready", label: "Getting started" },
   { key: "about", label: "About you" },
   { key: "reach", label: "How to reach you" },
-  { key: "extra", label: "Anything else" },
 ];
 
 // Enter-only step transitions: a keyed remount slides in from the direction of travel.
@@ -97,9 +96,7 @@ export function ConsultationForm({
     if (check.goal !== "ausbildung") {
       base.studyField = fieldOptions.find((o) => o.value === check.field)?.value;
       if (check.gradeValue != null) {
-        base.grade = check.gradeSystem === "percentage"
-          ? `${check.gradeValue}%`
-          : `${check.gradeValue} out of ${check.gradeSystem === "cgpa5" ? 5 : 4}`;
+        base.grade = check.gradeSystem === "percentage" ? `${check.gradeValue}%` : String(check.gradeValue);
       }
       if (check.englishTest && check.englishTest !== "none" && check.englishScore != null) {
         base.english =
@@ -205,7 +202,7 @@ export function ConsultationForm({
   };
 
   if (reference) {
-    return <SuccessView reference={reference} name={draft.fullName ?? ""} />;
+    return <SuccessView name={draft.fullName ?? ""} />;
   }
 
   const current = STEPS[step];
@@ -213,7 +210,7 @@ export function ConsultationForm({
   const isLast = step === STEPS.length - 1;
 
   const textField = (
-    key: "fullName" | "email" | "phone",
+    key: "grade" | "fullName" | "email" | "phone",
     label: string,
     input: Omit<React.ComponentProps<"input">, "value" | "onChange"> = {}
   ) => {
@@ -256,7 +253,7 @@ export function ConsultationForm({
     );
   };
 
-  const textArea = (key: "helpWith" | "notes", label: string, placeholder: string, optional = false) => (
+  const textArea = (key: "helpWith", label: string, placeholder: string, optional = false) => (
     <Field id={`e-${key}`} label={label} required={!optional} error={errors[key]}>
       <textarea
         id={`e-${key}`}
@@ -331,7 +328,7 @@ export function ConsultationForm({
               </h1>
               {isFirst ? (
                 <p className="mt-2 text-muted-foreground">
-                  Please fill this short form. We will WhatsApp you within 24 hours.
+                  Please fill this short form. We will WhatsApp you within 2 business days.
                 </p>
               ) : null}
             </div>
@@ -349,7 +346,7 @@ export function ConsultationForm({
                 {draft.degreeCompleted === "no"
                   ? dropdown("expectedResult", "When do you expect your result?", { optional: true, options: months, placeholder: "Choose a month or type it", searchPlaceholder: "Type a month, e.g. June 2027" })
                   : null}
-                {dropdown("grade", "What's your percentage or CGPA?", { groups: gradeGroups, placeholder: "Choose or type, e.g. 3.12", searchPlaceholder: "Type your exact grade, e.g. 3.12 or 72%" })}
+                {textField("grade", "What's your percentage or CGPA?", { inputMode: "decimal", placeholder: "e.g. 3.12 or 72%" })}
                 {dropdown("degreeTitle", "What's your degree name?", { groups: degreeGroups, placeholder: "Choose or type your degree", searchPlaceholder: "Search degrees, e.g. software" })}
               </>
             ) : null}
@@ -383,7 +380,24 @@ export function ConsultationForm({
                   Your evaluation is free. Any paid package and its fee are confirmed with you before work starts.
                 </p>
                 <Choices name="readiness" label="Are you ready to proceed?" options={readinessOptions} value={draft.readiness} error={errors.readiness} onChange={(v) => set("readiness", v)} />
-              </>
+                <Field id="e-oneOnOne" label="Would you like a 1-1 consultation with Haseeb?" required error={errors.oneOnOne}>
+                  <div className="relative">
+                    <select
+                      id="e-oneOnOne"
+                      value={draft.oneOnOne ?? ""}
+                      aria-invalid={errors.oneOnOne ? true : undefined}
+                      onChange={(e) => set("oneOnOne", e.target.value as ConsultationInput["oneOnOne"])}
+                      className="h-12 w-full appearance-none rounded-xl border border-input bg-white pl-4 pr-11 text-base shadow-xs outline-none transition-[border-color,box-shadow] hover:border-ink/30 focus-visible:border-ink/40 focus-visible:ring-[3px] focus-visible:ring-primary/40 aria-invalid:border-destructive md:text-sm"
+                    >
+                      <option value="">Choose one</option>
+                      {oneOnOneOptions.map((o) => (
+                        <option key={o.value} value={o.value}>{o.label}</option>
+                      ))}
+                    </select>
+                    <CaretDown aria-hidden className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                  </div>
+                </Field>
+</>
             ) : null}
 
             {current.key === "about" ? (
@@ -399,15 +413,11 @@ export function ConsultationForm({
                 {dropdown("city", "What's your current city and country?", { options: cityOptions, placeholder: "Choose or type your city", searchPlaceholder: "Search, or type e.g. Dubai, UAE" })}
               </>
             ) : null}
-
-            {current.key === "extra" ? (
-              <>
-                {textArea("notes", "Any additional information you would like to tell us?", "Feel free to share any details about your overall profile", true)}
-                <p className="text-sm text-muted-foreground">
-                  By sending this form you agree that Parwaaz may contact you about it on WhatsApp, phone or email. See our{" "}
-                  <Link href="/privacy" className="font-medium text-forest underline underline-offset-4">privacy policy</Link>.
-                </p>
-              </>
+            {current.key === "reach" ? (
+              <p className="text-sm text-muted-foreground">
+                By sending this form you agree that Parwaaz may contact you about it on WhatsApp, phone or email. See our{" "}
+                <Link href="/privacy" className="font-medium text-forest underline underline-offset-4">privacy policy</Link>.
+              </p>
             ) : null}
 
             {submitError ? (
@@ -534,7 +544,7 @@ function Choices<V extends string>({
   );
 }
 
-export function SuccessView({ reference, name }: { reference: string; name: string }) {
+export function SuccessView({ name }: { name: string }) {
   const first = name.split(" ")[0] || "there";
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 md:py-20">
@@ -546,19 +556,13 @@ export function SuccessView({ reference, name }: { reference: string; name: stri
       <p className="relative mt-6 text-xs font-bold uppercase tracking-[0.14em] text-forest">Evaluation submitted</p>
       <h1 id="evaluation-success-title" className="relative mt-3 text-3xl font-extrabold tracking-[-0.03em] md:text-4xl">Thank you, {first}!</h1>
       <p className="relative mx-auto mt-4 max-w-lg leading-relaxed text-muted-foreground">
-        Thank you so much for completing your evaluation with us. Our team will review your profile and
-        message you on WhatsApp within 24 hours.
+        Thank you for evaluating your profile. Thank you for submitting the profile evaluation application. We will reach out to you within 2 business days.
       </p>
-      <div className="relative mx-auto mt-8 max-w-sm rounded-2xl border border-forest/10 bg-[#f5f8f1] p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Your reference</p>
-        <p className="mt-1 font-mono text-2xl font-bold tracking-wider">{reference}</p>
-        <p className="mt-2 text-xs text-muted-foreground">Quote this when you message us.</p>
-      </div>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        {whatsappLink(`Hi! I just requested a free evaluation on Parwaaz. My reference is ${reference}.`) ? (
+        {whatsappLink(`Hi! I just requested a free evaluation on Parwaaz.`) ? (
           <Button asChild size="lg" variant="whatsapp">
             <a
-              href={whatsappLink(`Hi! I just requested a free evaluation on Parwaaz. My reference is ${reference}.`)!}
+              href={whatsappLink(`Hi! I just requested a free evaluation on Parwaaz.`)!}
               target="_blank"
               rel="noopener noreferrer"
             >

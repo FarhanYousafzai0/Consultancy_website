@@ -150,7 +150,7 @@ export function HomeLanding() {
               </MagneticWrap>
             </div>
             <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-medium text-foreground/75">
-              {["Free, no card needed", "Takes about 5 minutes", "Reply on WhatsApp within 24 hours"].map((item) => (
+              {["Free, no card needed", "Takes about 5 minutes", "Reply on WhatsApp within 2 business days"].map((item) => (
                 <li key={item} className="flex items-center gap-1.5">
                   <CheckCircle weight="fill" className="size-4 text-forest" />
                   {item}

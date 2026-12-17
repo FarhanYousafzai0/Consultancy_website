@@ -8,17 +8,6 @@ export type ComboGroup = { heading: string; options: string[] };
 const steps = (from: number, to: number, step: number) =>
   Array.from({ length: Math.round((from - to) / step) + 1 }, (_, i) => (from - i * step).toFixed(1));
 
-export const gradeGroups: ComboGroup[] = [
-  {
-    heading: "CGPA out of 4",
-    options: [...steps(4, 2, 0.1).map((g) => `${g} out of 4`), "Below 2.0 out of 4"],
-  },
-  {
-    heading: "Percentage",
-    options: ["90% or above", "85–89%", "80–84%", "75–79%", "70–74%", "65–69%", "60–64%", "55–59%", "50–54%", "Below 50%"],
-  },
-];
-
 /** English-medium graduates can sometimes apply with a Medium of Instruction letter instead of a test. */
 export const MOI_OPTION = "Without IELTS (MOI letter)";
 

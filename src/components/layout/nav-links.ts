@@ -75,7 +75,7 @@ export const navGroups: NavGroup[] = [
     feature: {
       href: "/consultation",
       title: "Free profile evaluation",
-      text: "Find out where you stand. I reply on WhatsApp within 24 hours.",
+      text: "Find out where you stand. I reply on WhatsApp within 2 business days.",
       cta: "Get your free evaluation",
     },
     links: [

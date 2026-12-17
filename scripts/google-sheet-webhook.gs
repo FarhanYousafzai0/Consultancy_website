@@ -17,7 +17,10 @@ function doPost(e) {
       return reply({ ok: false, error: 'Invalid request' });
     }
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-    if (sheet.getLastRow() === 0) {
+    // Keep the heading row in step with the columns the site sends, so a changed
+    // form never puts answers under the wrong heading.
+    var current = sheet.getRange(1, 1, 1, data.headers.length).getDisplayValues()[0];
+    if (sheet.getLastRow() === 0 || current.join('|') !== data.headers.join('|')) {
       writeRow(sheet, 1, data.headers);
       sheet.getRange(1, 1, 1, data.headers.length).setFontWeight('bold');
       sheet.setFrozenRows(1);

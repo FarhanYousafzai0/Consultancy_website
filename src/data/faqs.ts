@@ -16,7 +16,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "How long does it take?",
     answer:
-      "About 5 minutes to fill in, and your answers save as you go. I reply on WhatsApp within 24 hours.",
+      "About 5 minutes to fill in, and your answers save as you go. I reply on WhatsApp within 2 business days.",
   },
   {
     question: "Is studying in Germany really free?",

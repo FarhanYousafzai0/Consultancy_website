@@ -51,7 +51,7 @@ export async function notifyNewConsultation(record: ConsultationRecord) {
         `Hi ${record.fullName.split(" ")[0]},`,
         "",
         `Thanks for requesting a free evaluation with Parwaaz. Your reference is ${record.reference}.`,
-        "Thank you so much for completing your evaluation with us. Our team will review your profile and message you on WhatsApp within 24 hours.",
+        "Thank you so much for completing your evaluation with us. Our team will review your profile and message you on WhatsApp within 2 business days.",
         "",
         "Parwaaz Consultancy",
       ].join("\n"),
