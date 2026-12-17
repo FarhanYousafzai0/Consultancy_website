@@ -4,7 +4,7 @@ import { getSession } from "@/lib/auth/session";
 export const metadata = {
   title: "Free Master's evaluation",
   description:
-    "Get a free evaluation for your Master's in Germany. Fill in a short form and a Parwaaz consultant will WhatsApp you within 24 hours.",
+    "Get a free evaluation for your Master's in Germany. Fill in a short form and a Parwaaz consultant will WhatsApp you within 2 business days.",
 };
 
 export default async function ConsultationPage({
@@ -18,7 +18,7 @@ export default async function ConsultationPage({
   ]);
 
   if (process.env.NODE_ENV === "development" && params.preview === "success") {
-    return <><p className="px-4 pt-6 text-center text-sm text-muted-foreground">Preview only — no evaluation has been submitted.</p><SuccessView reference="PZ-PREVIEW" name="Ahsan" /></>;
+    return <><p className="px-4 pt-6 text-center text-sm text-muted-foreground">Preview only — no evaluation has been submitted.</p><SuccessView name="Ahsan" /></>;
   }
 
   return (

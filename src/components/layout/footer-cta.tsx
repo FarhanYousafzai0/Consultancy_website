@@ -62,7 +62,7 @@ export function FooterCta() {
           <span className="block text-primary">Know in 5 minutes. Free.</span>
         </h2>
         <p className="mt-4 max-w-md text-base text-white/70">
-          Send your degree, grades and English score. I reply on WhatsApp within 24 hours.
+          Send your degree, grades and English score. I reply on WhatsApp within 2 business days.
         </p>
         <MagneticWrap className="mt-8">
           <Button asChild size="lg" className="group pr-2">

@@ -208,6 +208,11 @@ export const stageOptions = [
   { value: "applied", label: "Already applied" },
 ] as const;
 
+export const oneOnOneOptions = [
+  { value: "yes", label: "Yes, book a 1-1 consultation with Haseeb" },
+  { value: "no", label: "No, not right now" },
+] as const;
+
 export const readinessOptions = [
   { value: "ready", label: "Yes, I'm ready to get started" },
   { value: "family", label: "I'm interested but need to discuss with my family first" },
@@ -268,6 +273,7 @@ const fieldsets = {
   }),
   ready: z.object({
     readiness: oneOf(readinessOptions),
+    oneOnOne: oneOf(oneOnOneOptions),
   }),
   about: z.object({
     fullName: text("Enter your name.", 120),
@@ -279,9 +285,6 @@ const fieldsets = {
       .trim()
       .regex(phoneRe, "Enter a valid WhatsApp number, e.g. +92 300 1234567."),
     city: text("Enter your city and country, e.g. Karachi, Pakistan.", 120),
-  }),
-  extra: z.object({
-    notes: optionalText(1500),
   }),
 } as const;
 
@@ -299,7 +302,6 @@ export const consultationSchema = z
   .extend(fieldsets.ready.shape)
   .extend(fieldsets.about.shape)
   .extend(fieldsets.reach.shape)
-  .extend(fieldsets.extra.shape)
   .refine(needsGermanDetail, germanDetailIssue)
   // Drop follow-up answers that no longer apply (typed, then the parent answer changed).
   .transform((v) => ({

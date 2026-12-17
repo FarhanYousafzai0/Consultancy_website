@@ -14,6 +14,7 @@ import {
   gradeSystemOptions,
   hecOptions,
   labelOf,
+  oneOnOneOptions,
   isLegacyAnswers,
   passportOptions,
   qualificationOptions,
@@ -81,6 +82,7 @@ function currentSections(a: ConsultationInput): SummarySection[] {
         ["Stage", labelOf(stageOptions, a.stage)],
         ["Needs help with", a.helpWith],
         ["Ready to proceed", labelOf(readinessOptions, a.readiness)],
+        ["1-1 consultation with Haseeb", labelOf(oneOnOneOptions, a.oneOnOne)],
       ],
     },
     {
@@ -90,7 +92,6 @@ function currentSections(a: ConsultationInput): SummarySection[] {
         ["Email", a.email],
         ["WhatsApp", a.phone],
         ["City and country", a.city],
-        ["Additional information", a.notes || "—"],
       ],
     },
   ];

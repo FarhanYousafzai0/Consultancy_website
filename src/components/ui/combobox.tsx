@@ -114,6 +114,9 @@ export function Combobox({
         <Popover.Content
           align="start"
           sideOffset={6}
+          // The site uses smooth scrolling, which would otherwise take wheel and touch scrolls
+          // for the page. This lets the list scroll on its own.
+          data-lenis-prevent
           // Keep clear of the sticky header and the mobile action/tab bars; flips up if needed.
           collisionPadding={{ top: 88, bottom: 156, left: 12, right: 12 }}
           onInteractOutside={() => {
